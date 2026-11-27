@@ -8,11 +8,9 @@ describe('Orderregel toevoegen', () => {
     });
 
     it('Product uit aanbiedingenblok komt in de orderregels', () => {
-        cy.aanbiedingVan(product.code).within(() => {
-            cy.get('[data-amount-increase]').click();
-            cy.get('[data-amount-counter]').should('have.text', '1');
-        });
+        cy.get(`#special-offer-${product.code}-amount-increase`).click();
+        cy.get(`#special-offer-${product.code}-amount-counter`).should('have.text', '1');
 
-        cy.orderregelVan(product.name).should('be.visible');
+        cy.get(`#order-line-${product.code}`).should('be.visible');
     });
 });

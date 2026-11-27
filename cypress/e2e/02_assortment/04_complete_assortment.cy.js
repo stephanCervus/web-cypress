@@ -7,9 +7,9 @@ describe('Compleet assortiment', () => {
 
     it('Toggle tussen compleet assortiment', () => {
         // schoonAssortiment heeft de toggle al op UIT gezet
-        cy.contains(products.webTypeI.code).should('not.exist');
+        cy.get(`#product-${products.webTypeI.code}`).should('not.exist');
 
         cy.compleetAssortiment(true);
-        cy.contains(products.webTypeI.code).should('be.visible');
+        cy.get(`#product-${products.webTypeI.code}`).should('be.visible');
     })
 })

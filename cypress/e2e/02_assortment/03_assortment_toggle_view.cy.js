@@ -1,4 +1,4 @@
-const option = (name) => cy.get(`.assortment__layout-option[href*="${name}"]`);
+const option = (name) => cy.get(`#layout-option-${name}`);
 
 const shouldBeActive = (active, inactive) => {
     option(active).should('have.class', 'assortment__layout-option--active');

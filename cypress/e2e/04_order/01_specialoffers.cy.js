@@ -8,20 +8,16 @@ describe('Aanbiedingen', () => {
     it('Toon alleen producten met aanbiedingen in het aanbiedingenblok', () => {
         cy.login();
         cy.visit('/order');
-        cy.get('.order__sidebar').should('be.visible')
-        .within(() => {
-            cy.contains(products.productMetKorting.code).should('exist');
-            cy.contains(products.productZonderKorting.code).should('not.exist');
-        });
+        cy.get(`#special-offer-${products.productMetKorting.code}`).should('be.visible');
+        cy.get(`#special-offer-${products.productZonderKorting.code}`).should('not.exist');
     })
     it('Toont een melding als er geen aanbiedingen zijn', () => {
         cy.login('gebruikerTwee');
         cy.visit('/order');
-        cy.get('.order__sidebar').should('be.visible')
-            .within(() => {
-                cy.get('.order-offers-placeholder').should('be.visible')
-                    .and('contain', 'Momenteel zijn er geen aanbiedingen beschikbaar.');
-                cy.get('.special-offers-content').should('not.exist');
-            })
+        cy.get('#special-offers-empty')
+            .should('be.visible')
+            .and('contain', 'Momenteel zijn er geen aanbiedingen beschikbaar.');
+        // Class i.p.v. id: we checken dat er GEEN ENKELE aanbieding staat
+        cy.get('.special-offers-content').should('not.exist');
     })
 })

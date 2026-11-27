@@ -15,11 +15,11 @@ describe('Publiekelijk assortiment', () => {
             })
 
             it('Alleen producten met webtype I worden getoond', () => {
-                cy.contains(products.webTypeI.code).should('be.visible');
+                cy.get(`#product-${products.webTypeI.code}`).should('be.visible');
             })
 
             it('Producten met webtype W worden niet getoond', () => {
-                cy.contains(products.webTypeW.code).should('not.exist');
+                cy.get(`#product-${products.webTypeW.code}`).should('not.exist');
             })
 
             it('Klik om naar product pagina te gaan', () => {

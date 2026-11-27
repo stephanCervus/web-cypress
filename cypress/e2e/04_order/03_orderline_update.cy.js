@@ -10,16 +10,13 @@ describe('Orderregel aantal wijzigen', () => {
     });
 
     it('Plusje in orderregel verhoogt aantal, ook in aanbiedingenblok', () => {
-        cy.orderregelVan(product.name).find('[data-amount-increase]').click();
+        cy.get(`#order-line-${product.code}-amount-increase`).click();
 
         // trim vanwege de spatie in de Blade
-        cy.orderregelVan(product.name)
-            .find('[data-amount-counter]')
+        cy.get(`#order-line-${product.code}-amount-counter`)
             .invoke('text').invoke('trim')
             .should('eq', '2');
 
-        cy.aanbiedingVan(product.code)
-            .find('[data-amount-counter]')
-            .should('have.text', '2');
+        cy.get(`#special-offer-${product.code}-amount-counter`).should('have.text', '2');
     });
 });

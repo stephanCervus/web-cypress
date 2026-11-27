@@ -9,14 +9,12 @@ describe('Order plaatsen zonder producten', () => {
     })
 
     it('Bestellen niet mogelijk zonder producten in de orderregels', () => {
-        cy.orderregelVan(product.name).find('[data-order-line-delete]').click();
+        cy.get(`#order-line-${product.code}-delete`).click();
 
-        cy.orderregelVan(product.name).should('not.exist');
-        cy.aanbiedingVan(product.code)
-            .find('[data-amount-counter]')
-            .should('have.text', '0');
+        cy.get(`#order-line-${product.code}`).should('not.exist');
+        cy.get(`#special-offer-${product.code}-amount-counter`).should('have.text', '0');
 
-        cy.get('button[form="order-form"]').should('not.be.visible');
-        cy.get('[data-order-empty]').should('be.visible');
+        cy.get('#place-order-button').should('not.be.visible');
+        cy.get('#order-lines-empty').should('be.visible');
     })
 })

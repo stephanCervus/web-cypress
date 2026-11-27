@@ -7,7 +7,7 @@ Cypress.Commands.add("vulLoginIn", (client, username, password) => {
     cy.get("#customer_number-input").type(client);
     cy.get("#username-input").should("be.enabled").type(username);
     cy.get("#password-input").should("be.enabled").type(password, { log: false });
-    cy.clickByText("Inloggen");
+    cy.get("#login-button").click();
 });
 
 Cypress.Commands.add("login", (gebruiker = "gebruikerEen") => {
@@ -43,10 +43,6 @@ Cypress.Commands.add("opLoginPagina", () => {
 
 // ---------- Algemeen ----------
 
-Cypress.Commands.add("clickByText", (text) => {
-    cy.contains("button", text).click();
-});
-
 // Controleert de HTTP-status van een URL zonder de pagina te openen
 Cypress.Commands.add("verwachtStatus", (url, status) => {
     cy.request({ url, failOnStatusCode: false })
@@ -69,11 +65,11 @@ Cypress.Commands.add("zetToggle", (selector, aan) => {
 });
 
 Cypress.Commands.add("compleetAssortiment", (aan) => {
-    cy.zetToggle("#assortiment__complete-toggle", aan);
+    cy.zetToggle("#complete-assortment-toggle", aan);
 });
 
 Cypress.Commands.add("gegroepeerd", (aan) => {
-    cy.zetToggle("#assortiment__grouped-toggle", aan);
+    cy.zetToggle("#grouped-toggle", aan);
 });
 
 // Inloggen, naar het assortiment en beide toggles UIT: vaste beginsituatie
@@ -86,27 +82,15 @@ Cypress.Commands.add("schoonAssortiment", (gebruiker) => {
 
 // Klikt op een product (fixture-object) en controleert dat de detailpagina opent
 Cypress.Commands.add("openProductPagina", (product) => {
-    cy.contains(product.name).should("be.visible").click();
+    cy.get(`#product-${product.code}-link`).should("be.visible").click();
     cy.url().should("include", product.detailUrl);
 });
 
 // ---------- Order ----------
 
-// Blok met teller + knoppen in het aanbiedingenblok
-// TODO selector: vervangen door [data-product-code] zodra wrapper er is
-Cypress.Commands.add("aanbiedingVan", (code) => {
-    return cy.get(".order__sidebar")
-        .contains(".special-offers-content", code)
-        .next(".special-offers__bottom");
-});
-
-// Orderregel van een product
-// TODO selector: zoeken op naam vervangen door [data-product-code] op de regel
-Cypress.Commands.add("orderregelVan", (naam) => {
-    return cy.contains("[data-order-line]", naam);
-});
-
-// Verwijdert alle orderregels één voor één, tot er niks meer staat
+// Verwijdert alle orderregels één voor één, tot er niks meer staat.
+// Hier blijft [data-order-line]: we zoeken ALLE regels, niet één product,
+// dus een vast id kan hier niet.
 const verwijderAlleOrderregels = () => {
     cy.get("body").then(($body) => {
         const regels = $body.find("[data-order-line]");
@@ -122,7 +106,7 @@ const verwijderAlleOrderregels = () => {
 Cypress.Commands.add("leegAlleOrderregels", () => {
     cy.login();
     cy.visit("/order");
-    cy.get(".order__sidebar").should("be.visible");
+    cy.get("#order-lines-panel").should("be.visible");
 
     verwijderAlleOrderregels();
     cy.get("[data-order-line]").should("not.exist");
@@ -130,8 +114,8 @@ Cypress.Commands.add("leegAlleOrderregels", () => {
 
 // Voegt het product 1x toe via het aanbiedingenblok
 Cypress.Commands.add("voegAanbiedingToe", (product) => {
-    cy.aanbiedingVan(product.code).find("[data-amount-increase]").click();
-    cy.orderregelVan(product.name).should("be.visible");
+    cy.get(`#special-offer-${product.code}-amount-increase`).click();
+    cy.get(`#order-line-${product.code}`).should("be.visible");
 });
 
 // ---------- Orderstatus ----------

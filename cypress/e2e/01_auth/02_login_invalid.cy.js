@@ -6,7 +6,9 @@ describe('Inloggen met foutieve inloggegevens', () => {
             });
         });
         cy.opLoginPagina();
-        cy.contains('De opgegeven inloggegevens zijn onjuist.').should('be.visible');
+        cy.get('#login-error')
+            .should('be.visible')
+            .and('contain', 'De opgegeven inloggegevens zijn onjuist.');
 
         cy.visit('/order');
         cy.opLoginPagina();
@@ -15,9 +17,11 @@ describe('Inloggen met foutieve inloggegevens', () => {
     it('Leeg formulier: foutmelding wanneer login formulier niet is ingevuld', () => {
         cy.visit('/login');
         cy.get('#customer_number-input').should('have.value', '');
-        cy.clickByText("Inloggen");
+        cy.get('#login-button').click();
 
         cy.opLoginPagina();
-        cy.contains('Het veld klantnummer is verplicht.').should('be.visible');
+        cy.get('#customer-number-error')
+            .should('be.visible')
+            .and('contain', 'Het veld klantnummer is verplicht.');
     })
 })

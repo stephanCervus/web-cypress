@@ -16,9 +16,8 @@ describe("Login/logout", () => {
             cy.contains('Filters').should('be.visible');
         })
         it('Gebruiker drukt op de logout knop', () => {
-            // TODO: 'Thijs' is de naam van jouw testgebruiker; zie uitleg over env-veld "naam"
-            cy.contains('Thijs').click();
-            cy.contains('Logout').click();
+            cy.get('#navbar-user-toggle').click();
+            cy.get('#logout-button').click();
             cy.opLoginPagina();
 
             cy.visit('/order');

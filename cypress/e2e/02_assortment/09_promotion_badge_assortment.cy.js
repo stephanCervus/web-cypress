@@ -1,22 +1,21 @@
 import products from '../../fixtures/products.json';
 ['tile', 'card'].forEach((weergave) => {
-    describe('Aanbieding label', () => {
+    describe(`Aanbieding label (${weergave})`, () => {
         beforeEach(() => {
             cy.schoonAssortiment();
             cy.compleetAssortiment(true);
-            cy.get(`.assortment__layout-option[href*="${weergave}"]`).click();
+            cy.get(`#layout-option-${weergave}`).click();
         })
 
         it('Product met aanbiedingsprijs heeft een label', () => {
-            cy.contains(`.product-${weergave}`, products.productMetKorting.code)
-                .find(`.product-${weergave}__badge-promotion`)
+            cy.get(`#product-${products.productMetKorting.code}-promotion-badge`)
                 .should('be.visible')
                 .and('contain', 'Aanbieding');
         })
         it('Product zonder aanbieding heeft geen label', () => {
-            cy.contains(`.product-${weergave}`, products.productZonderKorting.code)
-                .find(`.product-${weergave}__badge-promotion`)
-                .should('not.exist');
+            // Eerst checken dat het product er wél staat, anders slaagt 'not.exist' altijd
+            cy.get(`#product-${products.productZonderKorting.code}`).should('be.visible');
+            cy.get(`#product-${products.productZonderKorting.code}-promotion-badge`).should('not.exist');
         })
     })
 })

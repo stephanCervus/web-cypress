@@ -9,8 +9,8 @@ describe('Opent product pagina', () => {
         })
         context('Eigen assortiment', () => {
             it('Opent eigen assortiment', () => {
-                cy.contains(products.webTypeW.code).should('be.visible');
-                cy.contains(products.webTypeI.code).should('not.exist');
+                cy.get(`#product-${products.webTypeW.code}`).should('be.visible');
+                cy.get(`#product-${products.webTypeI.code}`).should('not.exist');
             })
             it('Open product pagina met product webtype W', () => {
                 cy.openProductPagina(products.webTypeW);
@@ -22,7 +22,7 @@ describe('Opent product pagina', () => {
         context('Volledige assortiment', () => {
             it('opent het volledige assortiment en opent product pagina.', () => {
                 cy.compleetAssortiment(true);
-                cy.contains(products.webTypeI.code).should('be.visible');
+                cy.get(`#product-${products.webTypeI.code}`).should('be.visible');
                 cy.openProductPagina(products.webTypeI);
             })
         })
@@ -33,8 +33,9 @@ describe('Opent product pagina', () => {
             cy.visit('/assortment');
         })
         it('Geen compleet assortiment toggle zichtbaar', () => {
-            cy.contains('Filters').should('be.visible');
-            cy.get('#assortiment__complete-toggle').should('not.exist');
+            // Eerst checken dat de andere toggle er wél staat, zodat 'not.exist' iets betekent
+            cy.get('#grouped-toggle').should('exist');
+            cy.get('#complete-assortment-toggle').should('not.exist');
         })
         it('Opent product pagina met webtype W', () => {
             cy.openProductPagina(products.webTypeW);

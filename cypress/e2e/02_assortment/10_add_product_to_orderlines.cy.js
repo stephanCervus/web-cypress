@@ -1,31 +1,26 @@
 import products from '../../fixtures/products.json';
 ['tile', 'card'].forEach((weergave) => {
-    describe('Product toevoegen aan orderregels', () => {
+    describe(`Product toevoegen aan orderregels (${weergave})`, () => {
         beforeEach(() => {
             cy.schoonAssortiment();
             cy.compleetAssortiment(true);
-            cy.get(`.assortment__layout-option[href*="${weergave}"]`).click();
+            cy.get(`#layout-option-${weergave}`).click();
         })
 
         it('Product met prijs toegevoegd aan orderregels', () => {
-            cy.contains(`.product-${weergave}`, products.webTypeI.code)
-                .find('[data-amount-increase]')
-                .click();
+            cy.get(`#product-${products.webTypeI.code}-amount-increase`).click();
 
             cy.visit('/order');
-            cy.contains('.order-lines__row', products.webTypeI.name).should('be.visible');
+            cy.get(`#order-line-${products.webTypeI.code}`).should('be.visible');
         })
         it('Product zonder prijs krijgt foutmelding bij het aanmaken van orderregels', () => {
-            cy.contains(`.product-${weergave}`, products.productZonderKorting.code)
-                .as('product');
+            const code = products.productZonderKorting.code;
 
-            cy.get('@product').find('[data-amount-increase]').click();
+            cy.get(`#product-${code}-amount-increase`).click();
 
-            cy.get('@product').find('[data-amount-error]').should('be.visible');
-
-            cy.get('@product')
-                .find(`.product-card__amount-counter`)
-                .should('have.text', '0');
+            // De JavaScript maakt deze melding aan met id: <id van het blok> + "-error"
+            cy.get(`#product-${code}-amount-error`).should('be.visible');
+            cy.get(`#product-${code}-amount-counter`).should('have.text', '0');
         })
     })
 })

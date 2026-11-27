@@ -9,13 +9,13 @@ describe ('Bestelling plaatsen', () => {
     })
 
     it('Bestelling plaatsen en orderstatus pagina bezoeken', () => {
-        cy.contains('.order-panel__badge', 'Webordernummer')
+        cy.get('#order-details-panel-badge')
             .invoke('text')
             .then((text) => text.replace(/\D/g, ''))
             .as('orderNr');
 
         cy.intercept('POST', '/order/place').as('plaatsOrder');
-        cy.get('button[form="order-form"]').click();
+        cy.get('#place-order-button').click();
 
         cy.wait('@plaatsOrder').then(({ response }) => {
             expect(response.statusCode).to.eq(302);
@@ -25,9 +25,8 @@ describe ('Bestelling plaatsen', () => {
         cy.visit('/order/status');
 
         cy.get('@orderNr').then((orderNr) => {
-            cy.get(`button[data-order-row="${orderNr}"]`).click();
+            cy.get(`#order-${orderNr}-toggle`).click();
+            cy.get(`#order-${orderNr}-line-${product.code}`).should('be.visible');
         });
-
-        cy.contains(products.productMetKorting.name).should('be.visible');
     })
 })

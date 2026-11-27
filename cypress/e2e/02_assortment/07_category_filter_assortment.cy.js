@@ -8,10 +8,11 @@ describe('Category Filter Assortment', () => {
 
     it('Filteren op product binnen subcategory', () => {
         cy.compleetAssortiment(true);
+        // TODO: vervangen door #filter-category-<code>-toggle zodra de code van categoryTwo in de fixture staat
         cy.contains('.filter-group__header', categories.categoryTwo.name).click();
 
-        cy.get(`input[name^="category"][value="${categories.subCategoryTwo.code}"]`).check();
-        cy.contains('.filter-panel__footer button', 'Toepassen').click();
-        cy.contains(products.productCategoryFilter.code).should('be.visible');
+        cy.get(`#filter-item-category-${categories.subCategoryTwo.code}`).check();
+        cy.get('#filter-apply').click();
+        cy.get(`#product-${products.productCategoryFilter.code}`).should('be.visible');
     })
 })
