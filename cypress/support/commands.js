@@ -86,6 +86,16 @@ Cypress.Commands.add("openProductPagina", (product) => {
     cy.url().should("include", product.detailUrl);
 });
 
+// Plaatst een bestelling met precies dit ene product
+Cypress.Commands.add("plaatsBestellingMet", (product) => {
+    cy.leegAlleOrderregels();
+    cy.voegAanbiedingToe(product);
+
+    cy.intercept("POST", "/order/place").as("plaatsOrder");
+    cy.get("#place-order-button").click();
+    cy.wait("@plaatsOrder").its("response.statusCode").should("eq", 302);
+});
+
 // ---------- Order ----------
 
 // Verwijdert alle orderregels één voor één, tot er niks meer staat.
