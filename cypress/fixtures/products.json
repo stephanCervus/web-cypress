@@ -32,5 +32,13 @@
   "productCategoryFilter": {
     "code": "25000",
     "name": "Foliekaas Gouda 48+ (Weidemelk)"
+  },
+  "productMetKoemelk": {
+    "code": "17540",
+    "name": "MA Saanen Geit Truffel 50+ 8kg Gethermiseerd"
+  },
+  "productZonderKoemelk": {
+    "code": "10104",
+    "name": "Boerenkaas 48+ 16kg Pittig Belegen"
   }
 }
