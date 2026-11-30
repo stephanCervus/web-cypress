@@ -7,18 +7,23 @@
   "webTypeW": {
     "code": "2100G",
     "name": "Gouda 48+ 4kg Hotelblok Jong",
-    "detailUrl": "/product/2100G"
+    "detailUrl": "/product/2100G",
+    "normalPrice": "4,40",
+    "promotionPrice": "2,40"
   },
 
   "productMetKorting": {
     "code": "10091",
     "name": "Authentic Dutch Kosher Cheese 50% f.i.d.m. Cumin",
-    "promotion": "true"
+    "promotion": "true",
+    "normalePrice": "7,50",
+    "promotionPrice": "5,50"
   },
   "productZonderKorting": {
     "code": "10101",
     "name": "Boerenkaas 48+ 16kg Jong RM",
-    "promotion": "false"
+    "promotion": "false",
+    "normalePrice": "5,50"
   },
   "productSearchTest": {
     "code": "10090",
