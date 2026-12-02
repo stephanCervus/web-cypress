@@ -21,6 +21,10 @@
     "weight": "16,00",
     "expectedPrice": "88,00"
   },
+  "productWithoutPrice": {
+    "code": "10105",
+    "name": "Boerenkaas 48+ 16kg Extra Belegen"
+  },
   "productWithoutPromotion": {
     "code": "10101",
     "name": "Boerenkaas 48+ 16kg Jong RM",
