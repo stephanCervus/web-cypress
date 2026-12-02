@@ -1,13 +1,13 @@
 import products from '../../fixtures/products.json';
 
-const product = products.productMetKorting;
+const product = products.productWithPromotion;
 
-describe('Orderregel toevoegen', () => {
+describe('Add order line', () => {
     beforeEach(() => {
-        cy.leegAlleOrderregels();
+        cy.clearOrderLines();
     });
 
-    it('Product uit aanbiedingenblok komt in de orderregels', () => {
+    it('Product from the special offers block is added to the order lines', () => {
         cy.get(`#special-offer-${product.code}-amount-increase`).click();
         cy.get(`#special-offer-${product.code}-amount-counter`).should('have.text', '1');
 

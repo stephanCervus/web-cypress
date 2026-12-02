@@ -1,47 +1,47 @@
 import products from '../../fixtures/products.json';
-//Houdt rekening met twee situaties. Een gebruiker die het volledige assortiment kan bekijken
-//En een gebruiker die alleen het eigen assortiment mag inzien.
+// Covers two situations: a user who can view the complete assortment
+// and a user who may only view their own assortment.
 
-describe('Opent product pagina', () => {
-    context('Gebruiker1', () => {
+describe('Opens product page', () => {
+    context('User 1', () => {
         beforeEach(() => {
-            cy.schoonAssortiment();
+            cy.resetAssortment();
         })
-        context('Eigen assortiment', () => {
-            it('Opent eigen assortiment', () => {
+        context('Own assortment', () => {
+            it('Opens own assortment', () => {
                 cy.get(`#product-${products.webTypeW.code}`).should('be.visible');
                 cy.get(`#product-${products.webTypeI.code}`).should('not.exist');
             })
-            it('Open product pagina met product webtype W', () => {
-                cy.openProductPagina(products.webTypeW);
+            it('Opens product page of web type W', () => {
+                cy.openProductPage(products.webTypeW);
             })
-            it('Kan geen product pagina openen met product webtype I', () => {
-                cy.verwachtStatus(products.webTypeI.detailUrl, 404);
+            it('Cannot open product page of web type I', () => {
+                cy.expectStatus(products.webTypeI.detailUrl, 404);
             })
         })
-        context('Volledige assortiment', () => {
-            it('opent het volledige assortiment en opent product pagina.', () => {
-                cy.compleetAssortiment(true);
+        context('Complete assortment', () => {
+            it('Opens the complete assortment and opens a product page', () => {
+                cy.setCompleteAssortment(true);
                 cy.get(`#product-${products.webTypeI.code}`).should('be.visible');
-                cy.openProductPagina(products.webTypeI);
+                cy.openProductPage(products.webTypeI);
             })
         })
     })
-    context('Gebruiker2', () => {
+    context('User 2', () => {
         beforeEach(() => {
-            cy.login('gebruikerTwee');
+            cy.login('userTwo');
             cy.visit('/assortment');
         })
-        it('Geen compleet assortiment toggle zichtbaar', () => {
-            // Eerst checken dat de andere toggle er wél staat, zodat 'not.exist' iets betekent
+        it('Complete assortment toggle is not visible', () => {
+            // First check that the other toggle IS there, so 'not.exist' means something
             cy.get('#grouped-toggle').should('exist');
             cy.get('#complete-assortment-toggle').should('not.exist');
         })
-        it('Opent product pagina met webtype W', () => {
-            cy.openProductPagina(products.webTypeW);
+        it('Opens product page of web type W', () => {
+            cy.openProductPage(products.webTypeW);
         })
-        it('Kan niet een product pagina bezoeken met webtype I', () => {
-            cy.verwachtStatus(products.webTypeI.detailUrl, 404);
+        it('Cannot visit product page of web type I', () => {
+            cy.expectStatus(products.webTypeI.detailUrl, 404);
         })
     })
 })

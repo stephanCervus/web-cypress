@@ -1,12 +1,12 @@
 import products from '../../fixtures/products.json';
 
-describe('Zoek functionaliteit', () => {
+describe('Search', () => {
     beforeEach(() => {
-        cy.schoonAssortiment();
-        cy.compleetAssortiment(true);
+        cy.resetAssortment();
+        cy.setCompleteAssortment(true);
     })
 
-    it('Zoek functionaliteit geeft product terug', () => {
+    it('Search returns the product', () => {
         cy.get('#search-desktop')
             .find('input[name="search"]')
             .type(`${products.productSearchTest.name}{enter}`);
@@ -19,7 +19,7 @@ describe('Zoek functionaliteit', () => {
         cy.get(`#product-${products.webTypeI.code}`).should('not.exist');
     })
 
-    it('Zoek resultaat die geen producten terug geeft', () => {
+    it('Search that returns no products', () => {
         cy.get('#search-desktop')
             .find('input[name="search"]')
             .type('testProductDieNietBestaat{enter}');

@@ -12,18 +12,18 @@
     "promotionPrice": "2,40"
   },
 
-  "productMetKorting": {
+  "productWithPromotion": {
     "code": "10091",
     "name": "Authentic Dutch Kosher Cheese 50% f.i.d.m. Cumin",
-    "promotion": "true",
-    "normalePrice": "7,50",
+    "promotion": true,
+    "normalPrice": "7,50",
     "promotionPrice": "5,50"
   },
-  "productZonderKorting": {
+  "productWithoutPromotion": {
     "code": "10101",
     "name": "Boerenkaas 48+ 16kg Jong RM",
-    "promotion": "false",
-    "normalePrice": "5,50"
+    "promotion": false,
+    "normalPrice": "5,50"
   },
   "productSearchTest": {
     "code": "10090",
@@ -33,11 +33,11 @@
     "code": "25000",
     "name": "Foliekaas Gouda 48+ (Weidemelk)"
   },
-  "productMetKoemelk": {
+  "productWithCowsMilk": {
     "code": "17540",
     "name": "MA Saanen Geit Truffel 50+ 8kg Gethermiseerd"
   },
-  "productZonderKoemelk": {
+  "productWithoutCowsMilk": {
     "code": "10104",
     "name": "Boerenkaas 48+ 16kg Pittig Belegen"
   }

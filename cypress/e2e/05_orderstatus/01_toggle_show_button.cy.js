@@ -1,11 +1,11 @@
-describe('Toon button open en sluiten', () => {
+describe('Show button opens and closes', () => {
     beforeEach(() => {
-        cy.Orderstatus()
+        cy.visitOrderStatus()
     })
 
-    it('Kan de detail van een order openen en weer sluiten', () => {
+    it('Can open and close the details of an order', () => {
 
-        //Pak de eerste toggle en geef het een naam
+        // Take the first toggle and give it an alias
         cy.get('[data-orderstatus-toggle]').first().as('toggle');
 
         cy.get('@toggle')
@@ -14,7 +14,7 @@ describe('Toon button open en sluiten', () => {
                 cy.get(`#${panelId}`).as('panel')
             })
 
-        //Begin toestand (dicht)
+        // Initial state (closed)
         cy.get('@toggle').should('have.attr', 'aria-expanded', 'false')
         cy.get('@toggle').find('[data-toggle-label]').should('have.text', 'Toon')
         cy.get('@panel').should('not.be.visible')
@@ -25,7 +25,7 @@ describe('Toon button open en sluiten', () => {
         cy.get('@toggle').find('[data-toggle-label]').should('have.text', 'Verberg')
         cy.get('@panel').should('be.visible')
 
-        //Opnieuw gesloten
+        // Closed again
         cy.get('@toggle').click()
         cy.get('@toggle').should('have.attr', 'aria-expanded', 'false')
         cy.get('@toggle').find('[data-toggle-label]').should('have.text', 'Toon')

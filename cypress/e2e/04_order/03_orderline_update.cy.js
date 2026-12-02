@@ -1,18 +1,18 @@
 import products from '../../fixtures/products.json';
 
-const product = products.productMetKorting;
+const product = products.productWithPromotion;
 
-describe('Orderregel aantal wijzigen', () => {
+describe('Change order line amount', () => {
     beforeEach(() => {
-        // Uitgangssituatie voor elke test: product staat precies 1x in de order
-        cy.leegAlleOrderregels();
-        cy.voegAanbiedingToe(product);
+        // Starting point for every test: the product is in the order exactly once
+        cy.clearOrderLines();
+        cy.addSpecialOffer(product);
     });
 
-    it('Plusje in orderregel verhoogt aantal, ook in aanbiedingenblok', () => {
+    it('Plus button in the order line increases the amount, also in the special offers block', () => {
         cy.get(`#order-line-${product.code}-amount-increase`).click();
 
-        // trim vanwege de spatie in de Blade
+        // trim because of the whitespace in the Blade template
         cy.get(`#order-line-${product.code}-amount-counter`)
             .invoke('text').invoke('trim')
             .should('eq', '2');

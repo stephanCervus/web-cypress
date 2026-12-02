@@ -1,17 +1,17 @@
 import products from '../../fixtures/products.json';
 import categories from '../../fixtures/categories.json';
 
-describe('Categorieën gegroepeerd in assortiment', () => {
+describe('Categories grouped in assortment', () => {
     beforeEach(() => {
-        cy.schoonAssortiment();
+        cy.resetAssortment();
     })
 
-    it('Groepering categorie in het assortiment', () => {
-        // Geen id: er zijn meerdere categoriekoppen, dus hier blijft de class
+    it('Group categories in the assortment', () => {
+        // No id: there are multiple category headings, so the class stays here
         cy.get('.assortment__category-heading').should('not.exist');
 
-        cy.compleetAssortiment(true);
-        cy.gegroepeerd(true);
+        cy.setCompleteAssortment(true);
+        cy.setGrouped(true);
         cy.get('.assortment__category-heading').should('exist');
         cy.contains(categories.categoryOne.name).should('be.visible');
         cy.contains(categories.subCategoryOne.name).should('be.visible');

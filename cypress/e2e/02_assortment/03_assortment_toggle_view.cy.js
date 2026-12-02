@@ -5,13 +5,13 @@ const shouldBeActive = (active, inactive) => {
     option(inactive).should('not.have.class', 'assortment__layout-option--active');
 };
 
-describe('Switch tussen product weergave', () => {
+describe('Switch between product layouts', () => {
     beforeEach(() => {
         cy.login();
         cy.visit('/');
     })
 
-    it('Toggle tussen kaartvorm en tegelvorm', () => {
+    it('Toggle between card and tile layout', () => {
         option('card').click();
         shouldBeActive('card', 'tile');
 

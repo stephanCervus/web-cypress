@@ -3,13 +3,12 @@ import categories from '../../fixtures/categories.json';
 
 describe('Category Filter Assortment', () => {
     beforeEach(() => {
-        cy.schoonAssortiment();
+        cy.resetAssortment();
     })
 
-    it('Filteren op product binnen subcategory', () => {
-        cy.compleetAssortiment(true);
-        // TODO: vervangen door #filter-category-<code>-toggle zodra de code van categoryTwo in de fixture staat
-        cy.contains('.filter-group__header', categories.categoryTwo.name).click();
+    it('Filter on product within subcategory', () => {
+        cy.setCompleteAssortment(true);
+        cy.get(`#filter-category-${categories.categoryTwo.code}-toggle`).click();
 
         cy.get(`#filter-item-category-${categories.subCategoryTwo.code}`).check();
         cy.get('#filter-apply').click();

@@ -1,5 +1,5 @@
 {
-  "ongeldigGebruiker": {
+  "invalidUser": {
     "username":"geenGeldigeNaam",
     "password": "GeenEchtWachtwoordIsDit!"
   }

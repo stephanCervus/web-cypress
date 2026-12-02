@@ -1,15 +1,15 @@
 import products from '../../fixtures/products.json';
 
-describe('Compleet assortiment', () => {
+describe('Complete assortment', () => {
     beforeEach(() => {
-        cy.schoonAssortiment();
+        cy.resetAssortment();
     })
 
-    it('Toggle tussen compleet assortiment', () => {
-        // schoonAssortiment heeft de toggle al op UIT gezet
+    it('Toggle the complete assortment', () => {
+        // resetAssortment has already turned the toggle OFF
         cy.get(`#product-${products.webTypeI.code}`).should('not.exist');
 
-        cy.compleetAssortiment(true);
+        cy.setCompleteAssortment(true);
         cy.get(`#product-${products.webTypeI.code}`).should('be.visible');
     })
 })

@@ -1,37 +1,37 @@
 import products from '../../fixtures/products.json';
 import allergens from '../../fixtures/allergens.json';
 
-describe('Allergenen filter', () => {
-    const allergeen = allergens.koemelk;
+describe('Allergen filter', () => {
+    const allergen = allergens.cowsMilk;
 
-    // Klapt de groep "Allergenen" open en geeft de rij van dit allergeen terug.
-    // richting: 'include' (✓ met) of 'exclude' (⦸ zonder)
-    const kiesAllergeen = (richting) => {
+    // Opens the "Allergenen" group and clicks the include or exclude button of this allergen.
+    // direction: 'include' (✓ with) or 'exclude' (⦸ without)
+    const chooseAllergen = (direction) => {
         cy.get('#filter-type-allergen-toggle').click();
-        cy.get(`#filter-choice-${allergeen.code}`)
-            .find(`.filter-choice__button--${richting}`)
+        cy.get(`#filter-choice-${allergen.code}`)
+            .find(`.filter-choice__button--${direction}`)
             .should('be.visible')
             .click();
     };
 
     beforeEach(() => {
-        cy.schoonAssortiment();
-        cy.compleetAssortiment(true);
+        cy.resetAssortment();
+        cy.setCompleteAssortment(true);
     })
 
-    it('Filter "met" toont alleen producten mét het allergeen', () => {
-        kiesAllergeen('include');
+    it('Filter "include" only shows products with the allergen', () => {
+        chooseAllergen('include');
         cy.get('#filter-apply').click();
 
-        cy.get(`#product-${products.productMetKoemelk.code}`).should('be.visible');
-        cy.get(`#product-${products.productZonderKoemelk.code}`).should('not.exist');
+        cy.get(`#product-${products.productWithCowsMilk.code}`).should('be.visible');
+        cy.get(`#product-${products.productWithoutCowsMilk.code}`).should('not.exist');
     })
 
-    it('Filter "zonder" toont alleen producten zónder het allergeen', () => {
-        kiesAllergeen('exclude');
+    it('Filter "exclude" only shows products without the allergen', () => {
+        chooseAllergen('exclude');
         cy.get('#filter-apply').click();
 
-        cy.get(`#product-${products.productZonderKoemelk.code}`).should('be.visible');
-        cy.get(`#product-${products.productMetKoemelk.code}`).should('not.exist');
+        cy.get(`#product-${products.productWithoutCowsMilk.code}`).should('be.visible');
+        cy.get(`#product-${products.productWithCowsMilk.code}`).should('not.exist');
     })
 })

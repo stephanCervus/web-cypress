@@ -1,33 +1,33 @@
 import products from '../../fixtures/products.json';
 
-describe('Publiekelijk assortiment', () => {
-    context('setting AAN', () => {
-        context('Login pagina', () => {
-            it('Gebruiker kan vanuit login naar het assortiment', () => {
+describe('Public assortment', () => {
+    context('Setting ON', () => {
+        context('Login page', () => {
+            it('User can go from login to the assortment', () => {
                 cy.visit('/');
                 cy.contains('Assortiment').click();
                 cy.url().should('include', '/assortment');
             });
         })
-        context('Assortiment pagina', () => {
+        context('Assortment page', () => {
             beforeEach(() => {
                 cy.visit('/assortment');
             })
 
-            it('Alleen producten met webtype I worden getoond', () => {
+            it('Only products with web type I are shown', () => {
                 cy.get(`#product-${products.webTypeI.code}`).should('be.visible');
             })
 
-            it('Producten met webtype W worden niet getoond', () => {
+            it('Products with web type W are not shown', () => {
                 cy.get(`#product-${products.webTypeW.code}`).should('not.exist');
             })
 
-            it('Klik om naar product pagina te gaan', () => {
-                cy.openProductPagina(products.webTypeI);
+            it('Click to go to the product page', () => {
+                cy.openProductPage(products.webTypeI);
             })
 
-            it('Gaat naar product detail pagina webtype W', () => {
-                cy.verwachtStatus(products.webTypeW.detailUrl, 404);
+            it('Product detail page of web type W is not found', () => {
+                cy.expectStatus(products.webTypeW.detailUrl, 404);
 
                 cy.visit(products.webTypeW.detailUrl, { failOnStatusCode: false });
                 cy.contains('Not Found').should('be.visible');

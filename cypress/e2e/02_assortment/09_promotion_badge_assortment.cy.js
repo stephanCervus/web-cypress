@@ -1,21 +1,21 @@
 import products from '../../fixtures/products.json';
-['tile', 'card'].forEach((weergave) => {
-    describe(`Aanbieding label (${weergave})`, () => {
+['tile', 'card'].forEach((layout) => {
+    describe(`Promotion badge (${layout})`, () => {
         beforeEach(() => {
-            cy.schoonAssortiment();
-            cy.compleetAssortiment(true);
-            cy.get(`#layout-option-${weergave}`).click();
+            cy.resetAssortment();
+            cy.setCompleteAssortment(true);
+            cy.get(`#layout-option-${layout}`).click();
         })
 
-        it('Product met aanbiedingsprijs heeft een label', () => {
-            cy.get(`#product-${products.productMetKorting.code}-promotion-badge`)
+        it('Product with a promotion price has a badge', () => {
+            cy.get(`#product-${products.productWithPromotion.code}-promotion-badge`)
                 .should('be.visible')
                 .and('contain', 'Aanbieding');
         })
-        it('Product zonder aanbieding heeft geen label', () => {
-            // Eerst checken dat het product er wél staat, anders slaagt 'not.exist' altijd
-            cy.get(`#product-${products.productZonderKorting.code}`).should('be.visible');
-            cy.get(`#product-${products.productZonderKorting.code}-promotion-badge`).should('not.exist');
+        it('Product without a promotion has no badge', () => {
+            // First check that the product IS there, otherwise 'not.exist' always passes
+            cy.get(`#product-${products.productWithoutPromotion.code}`).should('be.visible');
+            cy.get(`#product-${products.productWithoutPromotion.code}-promotion-badge`).should('not.exist');
         })
     })
 })

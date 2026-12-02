@@ -6,7 +6,8 @@
     "name": "Boerenkaas"
   },
   "categoryTwo": {
-    "name": "Gesneden"
+    "name": "Gesneden",
+    "code": "25"
   },
   "subCategoryTwo": {
     "name": "Foliekaas 45+ 48+",

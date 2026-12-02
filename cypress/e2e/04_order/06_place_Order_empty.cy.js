@@ -1,14 +1,14 @@
 import products from '../../fixtures/products.json';
 
-const product = products.productMetKorting;
+const product = products.productWithPromotion;
 
-describe('Order plaatsen zonder producten', () => {
+describe('Place order without products', () => {
     beforeEach(() => {
-        cy.leegAlleOrderregels();
-        cy.voegAanbiedingToe(product);
+        cy.clearOrderLines();
+        cy.addSpecialOffer(product);
     })
 
-    it('Bestellen niet mogelijk zonder producten in de orderregels', () => {
+    it('Ordering is not possible without products in the order lines', () => {
         cy.get(`#order-line-${product.code}-delete`).click();
 
         cy.get(`#order-line-${product.code}`).should('not.exist');
