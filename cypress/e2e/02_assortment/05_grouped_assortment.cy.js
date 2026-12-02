@@ -13,8 +13,8 @@ describe('Categories grouped in assortment', () => {
         cy.setCompleteAssortment(true);
         cy.setGrouped(true);
         cy.get('.assortment__category-heading').should('exist');
-        cy.contains(categories.categoryOne.name).should('be.visible');
-        cy.contains(categories.subCategoryOne.name).should('be.visible');
+        cy.contains(categories.boeren.name).should('be.visible');
+        cy.contains(categories.boeren.subCategories.boerenkaas.name).should('be.visible');
         cy.get(`#product-${products.productSearchTest.code}`).should('be.visible');
     })
 })

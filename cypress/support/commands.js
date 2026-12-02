@@ -80,6 +80,13 @@ Cypress.Commands.add("resetAssortment", (user) => {
     cy.setGrouped(false);
 });
 
+// Opens a category in the filter panel and checks one of its subcategories.
+// Does NOT click "Apply", so you can select several filters first.
+Cypress.Commands.add("selectCategoryFilter", (category, subCategory) => {
+    cy.get(`#filter-category-${category.code}-toggle`).click();
+    cy.get(`#filter-item-category-${subCategory.code}`).check();
+});
+
 // Clicks a product (fixture object) and checks that the detail page opens
 Cypress.Commands.add("openProductPage", (product) => {
     cy.get(`#product-${product.code}-link`).should("be.visible").click();

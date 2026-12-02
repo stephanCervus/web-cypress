@@ -1,16 +1,40 @@
 {
-  "categoryOne": {
-    "name": "Boeren"
+  "boeren": {
+    "name": "Boeren",
+    "subCategories": {
+      "boerenkaas": {
+        "name": "Boerenkaas"
+      }
+    }
   },
-  "subCategoryOne": {
-    "name": "Boerenkaas"
+  "boeren20": {
+    "name": "Boeren 20+",
+    "code": "15",
+    "subCategories": {
+      "leids": {
+        "name": "Boeren 20+ leids",
+        "code": "1508"
+      }
+    }
   },
-  "categoryTwo": {
+  "volvetKomijn": {
+    "name": "Volvet komijn",
+    "code": "21",
+    "subCategories": {
+      "komijn": {
+        "name": "Volvet komijn",
+        "code": "2105"
+      }
+    }
+  },
+  "gesneden": {
     "name": "Gesneden",
-    "code": "25"
-  },
-  "subCategoryTwo": {
-    "name": "Foliekaas 45+ 48+",
-    "code": "2500"
+    "code": "25",
+    "subCategories": {
+      "foliekaas": {
+        "name": "Foliekaas 45+ 48+",
+        "code": "2500"
+      }
+    }
   }
 }
