@@ -114,6 +114,9 @@ const deleteOrderLines = () => {
         if (!lines.length) return;
 
         cy.wrap(lines.first()).find("[data-order-line-delete]").click();
+        // Wait for the server: the app only removes the row after the DELETE
+        // succeeded, and silently keeps it when the DELETE fails.
+        cy.wait("@deleteLine").its("response.statusCode").should("be.oneOf", [200, 204]);
         cy.get("[data-order-line]").should("have.length", lines.length - 1);
         deleteOrderLines();
     });
@@ -122,6 +125,8 @@ const deleteOrderLines = () => {
 // Log in, go to /order and clear all order lines
 Cypress.Commands.add("clearOrderLines", () => {
     cy.login();
+    // Register once; every cy.wait("@deleteLine") waits for the NEXT delete
+    cy.intercept("DELETE", "/order/lines/*").as("deleteLine");
     cy.visit("/order");
     cy.get("#order-lines-panel").should("be.visible");
 
@@ -133,6 +138,29 @@ Cypress.Commands.add("clearOrderLines", () => {
 Cypress.Commands.add("addSpecialOffer", (product) => {
     cy.get(`#special-offer-${product.code}-amount-increase`).click();
     cy.get(`#order-line-${product.code}`).should("be.visible");
+});
+
+// Adds the product once via the complete assortment.
+// Use this for products that are NOT in the special offers block.
+// Searches on the article number first, so it also works when the product
+// is not on the first page of the assortment. The article number is unique,
+// a name can match several products.
+Cypress.Commands.add("addProductFromAssortment", (product) => {
+    cy.resetAssortment();
+    cy.setCompleteAssortment(true);
+
+    // Open the search results directly instead of typing + {enter}.
+    // After {enter} Chrome is still loading the new page while Cypress
+    // already continues, so the click could land during the page load.
+    // cy.visit() waits until the page is fully loaded.
+    // (The search box itself is tested in 06_search_assortment.)
+    cy.visit("/assortment", { qs: { search: product.code } });
+
+    // The app sets the counter to 1 BEFORE the server has saved it.
+    // So wait for the POST itself, otherwise cy.visit('/order') may cancel it.
+    cy.intercept("POST", "/order/*").as("addToOrder");
+    cy.get(`#product-${product.code}-amount-increase`).click();
+    cy.wait("@addToOrder").its("response.statusCode").should("eq", 200);
 });
 
 // ---------- Order status ----------

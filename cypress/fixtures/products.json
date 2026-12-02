@@ -17,7 +17,9 @@
     "name": "Authentic Dutch Kosher Cheese 50% f.i.d.m. Cumin",
     "promotion": true,
     "normalPrice": "7,50",
-    "promotionPrice": "5,50"
+    "promotionPrice": "5,50",
+    "weight": "16,00",
+    "expectedPrice": "88,00"
   },
   "productWithoutPromotion": {
     "code": "10101",
@@ -40,5 +42,18 @@
   "productWithoutCowsMilk": {
     "code": "10104",
     "name": "Boerenkaas 48+ 16kg Pittig Belegen"
+  },
+  "productPerPiece": {
+    "code": "10363",
+    "name": "Stolkse Boeren Schuitjes pittig ger 300gr RM",
+    "price": "15,00",
+    "expectedPrice": "15,00"
+  },
+  "productPerBox": {
+    "code": "10369",
+    "name": "Stolkse Boeren Blokjes pittig ger 6x300g RM",
+    "price": "17,00",
+    "weight": "1,80",
+    "expectedPrice": "17,00"
   }
 }
