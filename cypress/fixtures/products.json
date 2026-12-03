@@ -47,6 +47,15 @@
     "code": "10104",
     "name": "Boerenkaas 48+ 16kg Pittig Belegen"
   },
+  "productWithNutrition": {
+    "code": "10091",
+    "name": "Authentic Dutch Kosher Cheese 50% f.i.d.m. Cumin",
+    "nutritionCode": "KC"
+  },
+  "productWithoutNutrition": {
+    "code": "10000",
+    "name": "Boerenkaas Inkoop Handel"
+  },
   "productPerPiece": {
     "code": "10363",
     "name": "Stolkse Boeren Schuitjes pittig ger 300gr RM",
