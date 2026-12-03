@@ -103,6 +103,13 @@ Cypress.Commands.add("visitProductPage", (product, user) => {
     cy.get("#product-name").should("contain", product.name);
 });
 
+// Opens an accordion on the product page, e.g. cy.openAccordion("nutrition").
+// The accordion is a <details> element: clicking its <summary> opens it.
+Cypress.Commands.add("openAccordion", (name) => {
+    cy.get(`#${name}-accordion summary`).click();
+    cy.get(`#${name}-accordion`).should("have.attr", "open");
+});
+
 // Places an order with exactly this one product
 Cypress.Commands.add("placeOrderWith", (product) => {
     cy.clearOrderLines();
