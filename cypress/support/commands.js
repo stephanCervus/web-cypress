@@ -93,6 +93,16 @@ Cypress.Commands.add("openProductPage", (product) => {
     cy.url().should("include", product.detailUrl);
 });
 
+// Log in, turn the complete assortment ON and open the product page directly.
+// The toggle is remembered server-side in the session, so products of web
+// type I (only in the complete assortment) are reachable afterwards and do not 404.
+Cypress.Commands.add("visitProductPage", (product, user) => {
+    cy.resetAssortment(user);
+    cy.setCompleteAssortment(true);
+    cy.visit(`/product/${product.code}`);
+    cy.get("#product-name").should("contain", product.name);
+});
+
 // Places an order with exactly this one product
 Cypress.Commands.add("placeOrderWith", (product) => {
     cy.clearOrderLines();
