@@ -97,10 +97,7 @@ Cypress.Commands.add("openProductPage", (product) => {
 Cypress.Commands.add("placeOrderWith", (product) => {
     cy.clearOrderLines();
     cy.addSpecialOffer(product);
-
-    cy.intercept("POST", "/order/place").as("placeOrder");
-    cy.get("#place-order-button").click();
-    cy.wait("@placeOrder").its("response.statusCode").should("eq", 302);
+    cy.placeOrder();
 });
 
 // ---------- Order ----------
@@ -161,6 +158,29 @@ Cypress.Commands.add("addProductFromAssortment", (product) => {
     cy.intercept("POST", "/order/*").as("addToOrder");
     cy.get(`#product-${product.code}-amount-increase`).click();
     cy.wait("@addToOrder").its("response.statusCode").should("eq", 200);
+});
+
+// Places the order with the CURRENT order lines and yields its order number.
+// Usage: cy.placeOrder().then((orderNr) => { ... })
+// The number is read from the badge "Webordernummer 1234" BEFORE placing,
+// because that badge belongs to the order that is still open.
+Cypress.Commands.add("placeOrder", () => {
+    cy.visit("/order");
+    cy.get("#order-details-panel-badge")
+        .invoke("text")
+        // .should() right after .invoke() retries until a number is visible
+        .should("match", /\d+/)
+        .then((text) => {
+            const orderNr = text.replace(/\D/g, "");
+
+            cy.intercept("POST", "/order/place").as("placeOrder");
+            cy.get("#place-order-button").click();
+            cy.wait("@placeOrder").its("response.statusCode").should("eq", 302);
+            cy.location("pathname").should("eq", "/order");
+
+            // Last command in the .then() = what placeOrder yields
+            cy.wrap(orderNr, { log: false });
+        });
 });
 
 // ---------- Order status ----------
