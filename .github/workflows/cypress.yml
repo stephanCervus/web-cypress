@@ -25,23 +25,23 @@ jobs:
       # jq zorgt dat speciale tekens in wachtwoorden (zoals " of \) de JSON niet breken.
       - name: Create cypress.env.json
         env:
-          GEBRUIKER_EEN_CLIENT: ${{ secrets.CYPRESS_CLIENT_NUMBER }}
-          GEBRUIKER_EEN_USERNAME: ${{ secrets.CYPRESS_USERNAME }}
-          GEBRUIKER_EEN_PASSWORD: ${{ secrets.CYPRESS_PASSWORD }}
-          GEBRUIKER_TWEE_CLIENT: ${{ secrets.CYPRESS_USER2_CLIENT_NUMBER }}
-          GEBRUIKER_TWEE_USERNAME: ${{ secrets.CYPRESS_USER2_USERNAME }}
-          GEBRUIKER_TWEE_PASSWORD: ${{ secrets.CYPRESS_USER2_PASSWORD }}
+          USER_ONE_CLIENT: ${{ secrets.CYPRESS_CLIENT_NUMBER }}
+          USER_ONE_USERNAME: ${{ secrets.CYPRESS_USERNAME }}
+          USER_ONE_PASSWORD: ${{ secrets.CYPRESS_PASSWORD }}
+          USER_TWO_CLIENT: ${{ secrets.CYPRESS_USER2_CLIENT_NUMBER }}
+          USER_TWO_USERNAME: ${{ secrets.CYPRESS_USER2_USERNAME }}
+          USER_TWO_PASSWORD: ${{ secrets.CYPRESS_USER2_PASSWORD }}
         run: |
           jq -n '{
-            gebruikerEen: {
-              client: env.GEBRUIKER_EEN_CLIENT,
-              username: env.GEBRUIKER_EEN_USERNAME,
-              password: env.GEBRUIKER_EEN_PASSWORD
+            userOne: {
+              client: env.USER_ONE_CLIENT,
+              username: env.USER_ONE_USERNAME,
+              password: env.USER_ONE_PASSWORD
             },
-            gebruikerTwee: {
-              client: env.GEBRUIKER_TWEE_CLIENT,
-              username: env.GEBRUIKER_TWEE_USERNAME,
-              password: env.GEBRUIKER_TWEE_PASSWORD
+            userTwo: {
+              client: env.USER_TWO_CLIENT,
+              username: env.USER_TWO_USERNAME,
+              password: env.USER_TWO_PASSWORD
             }
           }' > cypress.env.json
 
