@@ -57,6 +57,11 @@
     "code": "10000",
     "name": "Boerenkaas Inkoop Handel"
   },
+  "productWithFolder": {
+    "code": "10103",
+    "name": "Boerenkaas 48+ 16kg Belegen",
+    "pdfPath": "/media/30"
+  },
   "productPerPiece": {
     "code": "10363",
     "name": "Stolkse Boeren Schuitjes pittig ger 300gr RM",
