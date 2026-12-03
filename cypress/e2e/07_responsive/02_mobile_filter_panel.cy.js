@@ -64,6 +64,24 @@ describe('Mobile filter panel', () => {
         panelShouldBeClosed();
     });
 
+    it('Searches via the search box in the panel', () => {
+        const product = products.productSearchTest;
+
+        openPanel();
+        // On desktop the search box sits above the products (#search-desktop).
+        // On mobile it is inside the panel, so search within #filter-panel.
+        cy.get('#filter-panel')
+            .find('input[name="search"]')
+            .should('be.visible')
+            .type(`${product.name}{enter}`);
+
+        cy.location('search').should((search) => {
+            expect(new URLSearchParams(search).get('search')).to.eq(product.name);
+        });
+        cy.get(`#product-${product.code}`).should('be.visible');
+        cy.get(`#product-${products.webTypeI.code}`).should('not.exist');
+    });
+
     it('Hides the Filters button on desktop', () => {
         cy.viewport(1440, 900);
         cy.get('#filter-toggle-mobile').should('not.be.visible');
