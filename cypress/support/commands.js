@@ -297,25 +297,36 @@ Cypress.Commands.add("adminLogin", () => {
     });
 });
 
-// Turns the "Publiek assortiment" setting of the tenant ON or OFF and saves it
-Cypress.Commands.add("setPublicAssortment", (on) => {
+// Turns a switch on the tenant edit page ON or OFF and saves it.
+// input = the id of the checkbox, e.g. "#public_assortment-input"
+Cypress.Commands.add("setTenantSetting", (input, on) => {
     cy.adminLogin();
 
-    cy.origin(tenant.adminUrl, { args: { id: tenant.id, on } }, ({ id, on }) => {
+    cy.origin(tenant.adminUrl, { args: { id: tenant.id, input, on } }, ({ id, input, on }) => {
         cy.visit(`/admin/tenants/${id}/edit`);
 
         // .check()/.uncheck() only click when needed, so no if/else necessary
         if (on) {
-            cy.get("#public_assortment-input").check();
+            cy.get(input).check();
         } else {
-            cy.get("#public_assortment-input").uncheck();
+            cy.get(input).uncheck();
         }
         cy.get("#shop-settings-save").click();
 
         // Reload and check that the server really saved it
         cy.visit(`/admin/tenants/${id}/edit`);
-        cy.get("#public_assortment-input").should(on ? "be.checked" : "not.be.checked");
+        cy.get(input).should(on ? "be.checked" : "not.be.checked");
     });
+});
+
+// Turns the "Publiek assortiment" setting of the tenant ON or OFF
+Cypress.Commands.add("setPublicAssortment", (on) => {
+    cy.setTenantSetting("#public_assortment-input", on);
+});
+
+// Turns the "Folder tonen" setting of the tenant ON or OFF
+Cypress.Commands.add("setShowFolder", (on) => {
+    cy.setTenantSetting("#show_folder-input", on);
 });
 
 // ---------- Order status ----------
