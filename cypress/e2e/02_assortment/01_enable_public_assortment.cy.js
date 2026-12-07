@@ -2,6 +2,11 @@ import products from '../../fixtures/products.json';
 
 describe('Public assortment', () => {
     context('Setting ON', () => {
+        // Turn the setting ON via the admin once, before all tests in this file
+        before(() => {
+            cy.setPublicAssortment(true);
+        });
+
         context('Login page', () => {
             it('User can go from login to the assortment', () => {
                 cy.visit('/');

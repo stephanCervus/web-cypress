@@ -1,4 +1,6 @@
 {
+  "id": 4,
   "name": "nton",
-  "navbarColor": "rgb(211, 47, 47)"
+  "navbarColor": "rgb(211, 47, 47)",
+  "adminUrl": "http://localhost"
 }

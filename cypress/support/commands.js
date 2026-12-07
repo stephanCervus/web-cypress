@@ -1,3 +1,5 @@
+import tenant from "../fixtures/tenant.json";
+
 
 // ---------- Auth ----------
 
@@ -258,6 +260,62 @@ Cypress.Commands.add("placeOrder", () => {
             // Last command in the .then() = what placeOrder yields
             cy.wrap(orderNr, { log: false });
         });
+});
+
+// ---------- Admin ----------
+
+// The admin runs on a DIFFERENT origin (localhost) than the shop (staging.nton).
+// Cypress only lets you work on another origin inside cy.origin(), and custom
+// commands are not available in there, so the steps are written out in full.
+
+// Logs in as the admin test user (cypress.env.json -> "admin")
+Cypress.Commands.add("adminLogin", () => {
+    cy.env(["admin"], { log: false }).then(({ admin }) => {
+        if (!admin) {
+            throw new Error('"admin" not found in cypress.env.json.');
+        }
+
+        cy.session(["admin", admin.email], () => {
+            // args: cy.origin runs in a separate context, variables from
+            // outside have to be passed in explicitly
+            cy.origin(tenant.adminUrl, { args: admin }, ({ email, password }) => {
+                cy.visit("/admin/login");
+                cy.get("#email-input").type(email);
+                cy.get("#password-input").type(password, { log: false });
+                cy.get("#admin-login-button").click();
+                cy.location("pathname").should("not.eq", "/admin/login");
+            });
+        }, {
+            // Same reason as cy.login(): avoid logging in again for every spec
+            cacheAcrossSpecs: true,
+            validate() {
+                cy.request({ url: `${tenant.adminUrl}/admin`, followRedirect: false })
+                    .its("status")
+                    .should("eq", 200);
+            },
+        });
+    });
+});
+
+// Turns the "Publiek assortiment" setting of the tenant ON or OFF and saves it
+Cypress.Commands.add("setPublicAssortment", (on) => {
+    cy.adminLogin();
+
+    cy.origin(tenant.adminUrl, { args: { id: tenant.id, on } }, ({ id, on }) => {
+        cy.visit(`/admin/tenants/${id}/edit`);
+
+        // .check()/.uncheck() only click when needed, so no if/else necessary
+        if (on) {
+            cy.get("#public_assortment-input").check();
+        } else {
+            cy.get("#public_assortment-input").uncheck();
+        }
+        cy.get("#shop-settings-save").click();
+
+        // Reload and check that the server really saved it
+        cy.visit(`/admin/tenants/${id}/edit`);
+        cy.get("#public_assortment-input").should(on ? "be.checked" : "not.be.checked");
+    });
 });
 
 // ---------- Order status ----------

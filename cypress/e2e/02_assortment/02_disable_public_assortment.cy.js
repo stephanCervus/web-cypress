@@ -2,6 +2,16 @@ import products from '../../fixtures/products.json';
 
 describe('Public assortment', () => {
     context('Setting OFF', () => {
+        // Turn the setting OFF via the admin once, before all tests in this file
+        before(() => {
+            cy.setPublicAssortment(false);
+        });
+
+        // Put it back ON afterwards, so other specs find the default state
+        after(() => {
+            cy.setPublicAssortment(true);
+        });
+
         it('Assortment navigation link is not available', () => {
             cy.visit('/login');
             cy.get('#customer_number-input').should('be.visible');
