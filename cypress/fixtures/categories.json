@@ -1,6 +1,7 @@
 {
   "boeren": {
     "name": "Boeren",
+    "code": "10",
     "subCategories": {
       "boerenkaas": {
         "name": "Boerenkaas"
