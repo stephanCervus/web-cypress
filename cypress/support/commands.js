@@ -126,6 +126,27 @@ Cypress.Commands.add("selectCategoryFilter", (category, subCategory) => {
     cy.get(`#filter-item-category-${subCategory.code}`).should("be.checked");
 });
 
+// Opens the "Allergenen" group in the filter panel and clicks the include (✓ with)
+// or exclude (⦸ without) button of one allergen.
+// direction: 'include' or 'exclude'. Does NOT click "Apply".
+Cypress.Commands.add("selectAllergenFilter", (allergen, direction) => {
+    const group = "#filter-type-allergen";
+
+    // Same as the categories: a group with an active filter is already open on
+    // page load, so only click the toggle when it is still closed.
+    cy.get(group).then(($group) => {
+        if (!$group.hasClass("filter-group--open")) {
+            cy.get(`${group}-toggle`).click();
+        }
+    });
+    cy.get(group).should("have.class", "filter-group--open");
+
+    cy.get(`#filter-choice-${allergen.code}`)
+        .find(`.filter-choice__button--${direction}`)
+        .should("be.visible")
+        .click();
+});
+
 // Clicks a product (fixture object) and checks that the detail page opens
 Cypress.Commands.add("openProductPage", (product) => {
     cy.get(`#product-${product.code}-link`).should("be.visible").click();
