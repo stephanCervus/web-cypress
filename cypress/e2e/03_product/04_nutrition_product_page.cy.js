@@ -10,6 +10,12 @@ describe('Checks the nutritional values on the product page', () => {
             .should('be.visible')
             .and('contain', 'kcal');
         cy.get('#nutrition-empty').should('not.exist');
+
+        cy.get('#nutrition-row-IJ').should('not.be.visible');
+        cy.get('#nutrition-show-all').click();
+        cy.get('#nutrition-row-IJ')
+            .should('be.visible')
+            .and('contain', 'Ijzer');
     });
     it('Product without nutritional values shows the empty message', () => {
         cy.visitProductPage(products.productWithoutSpecifications);
