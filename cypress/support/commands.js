@@ -2,11 +2,14 @@
 // ---------- Auth ----------
 
 // Fills in the login form and clicks Login (no session/caching)
-Cypress.Commands.add("submitLoginForm", (client, username, password) => {
+Cypress.Commands.add("submitLoginForm", (client, username, password, { remember = false } = {}) => {
     cy.visit("/login");
     cy.get("#customer_number-input").type(client);
     cy.get("#username-input").should("be.enabled").type(username);
     cy.get("#password-input").should("be.enabled").type(password, { log: false });
+    if (remember) {
+        cy.get("#remember").check();
+    }
     cy.get("#login-button").click();
 });
 
