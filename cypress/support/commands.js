@@ -319,6 +319,31 @@ Cypress.Commands.add("setTenantSetting", (input, on) => {
     });
 });
 
+// Fills in text fields on the tenant edit page and saves them.
+// fields = { "#input-id": "value", ... }. An empty string "" empties the field.
+Cypress.Commands.add("setTenantTexts", (fields) => {
+    cy.adminLogin();
+
+    cy.origin(tenant.adminUrl, { args: { id: tenant.id, fields } }, ({ id, fields }) => {
+        cy.visit(`/admin/tenants/${id}/edit`);
+
+        Object.entries(fields).forEach(([input, value]) => {
+            cy.get(input).clear();
+            // .type("") throws an error, so only type when there is something to type
+            if (value) {
+                cy.get(input).type(value, { delay: 0 });
+            }
+        });
+        cy.get("#tenant-settings-save").click();
+
+        // Reload and check that the server really saved every field
+        cy.visit(`/admin/tenants/${id}/edit`);
+        Object.entries(fields).forEach(([input, value]) => {
+            cy.get(input).should("have.value", value);
+        });
+    });
+});
+
 // Turns the "Publiek assortiment" setting of the tenant ON or OFF
 Cypress.Commands.add("setPublicAssortment", (on) => {
     cy.setTenantSetting("#public_assortment-input", on);

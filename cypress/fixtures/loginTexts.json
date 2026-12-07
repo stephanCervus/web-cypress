@@ -1,0 +1,9 @@
+{
+  "companyName": "nton",
+  "department": "Afdeling Verkoop",
+  "email": "verkoop@nton.nl",
+  "introParagraphs": [
+    ["Welkom bij de webshop van nton!", "Bestel snel en eenvoudig online"],
+    ["Vragen over uw bestelling?", "Neem contact op met onze verkoopafdeling"]
+  ]
+}
