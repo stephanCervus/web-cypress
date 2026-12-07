@@ -14,21 +14,28 @@ describe('Show button opens and closes', () => {
                 cy.get(`#${panelId}`).as('panel')
             })
 
-        // Initial state (closed)
-        cy.get('@toggle').should('have.attr', 'aria-expanded', 'false')
-        cy.get('@toggle').find('[data-toggle-label]').should('have.text', 'Toon')
-        cy.get('@panel').should('not.be.visible')
+        // The button carries its own texts (data-label-show / data-label-hide).
+        // Compare against those, so the test keeps working when the wording changes.
+        cy.get('@toggle').then(($toggle) => {
+            const showLabel = $toggle.attr('data-label-show');
+            const hideLabel = $toggle.attr('data-label-hide');
 
-        //Open
-        cy.get('@toggle').click()
-        cy.get('@toggle').should('have.attr', 'aria-expanded', 'true')
-        cy.get('@toggle').find('[data-toggle-label]').should('have.text', 'Verberg')
-        cy.get('@panel').should('be.visible')
+            // Initial state (closed)
+            cy.get('@toggle').should('have.attr', 'aria-expanded', 'false')
+            cy.get('@toggle').find('[data-toggle-label]').should('have.text', showLabel)
+            cy.get('@panel').should('not.be.visible')
 
-        // Closed again
-        cy.get('@toggle').click()
-        cy.get('@toggle').should('have.attr', 'aria-expanded', 'false')
-        cy.get('@toggle').find('[data-toggle-label]').should('have.text', 'Toon')
-        cy.get('@panel').should('not.be.visible')
+            // Open
+            cy.get('@toggle').click()
+            cy.get('@toggle').should('have.attr', 'aria-expanded', 'true')
+            cy.get('@toggle').find('[data-toggle-label]').should('have.text', hideLabel)
+            cy.get('@panel').should('be.visible')
+
+            // Closed again
+            cy.get('@toggle').click()
+            cy.get('@toggle').should('have.attr', 'aria-expanded', 'false')
+            cy.get('@toggle').find('[data-toggle-label]').should('have.text', showLabel)
+            cy.get('@panel').should('not.be.visible')
+        })
     })
 })

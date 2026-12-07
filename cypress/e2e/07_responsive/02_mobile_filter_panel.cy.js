@@ -1,7 +1,7 @@
 import products from '../../fixtures/products.json';
 import categories from '../../fixtures/categories.json';
 
-const { gesneden } = categories;
+const { boerenKomijn } = categories;
 
 // On a small screen the filter panel is a sheet that slides up from the bottom
 // after tapping "Filters". The toggles (complete assortment, grouped) and the
@@ -57,7 +57,7 @@ describe('Mobile filter panel', () => {
 
     it('Filters on a subcategory via the panel', () => {
         openPanel();
-        cy.selectCategoryFilter(gesneden, gesneden.subCategories.foliekaas);
+        cy.selectCategoryFilter(boerenKomijn, boerenKomijn.subCategories.komijn);
         cy.get('#filter-apply').click();
 
         cy.get(`#product-${products.productCategoryFilter.code}`).should('be.visible');

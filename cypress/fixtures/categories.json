@@ -27,13 +27,13 @@
       }
     }
   },
-  "gesneden": {
-    "name": "Gesneden",
-    "code": "25",
+  "boerenKomijn": {
+    "name": "Boeren komijn",
+    "code": "12",
     "subCategories": {
-      "foliekaas": {
-        "name": "Foliekaas 45+ 48+",
-        "code": "2500"
+      "komijn": {
+        "name": "Boeren komijn",
+        "code": "1205"
       }
     }
   }

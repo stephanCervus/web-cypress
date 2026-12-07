@@ -31,12 +31,14 @@ describe('Browser detection', () => {
             cy.visit('/login', { headers: { 'User-Agent': userAgents.ie11 } });
 
             cy.contains('h3', warning).should('be.visible');
-            cy.contains('a', 'Download Chrome')
-                .should('have.attr', 'href')
-                .and('include', 'google.com/chrome');
-            cy.contains('a', 'Download Edge')
-                .should('have.attr', 'href')
-                .and('include', 'microsoft.com');
+            // Find the links by where they point to, not by their text:
+            // the text comes from the translation file and can change.
+            cy.get('.browser-detection a[href*="google.com/chrome"]')
+                .should('be.visible')
+                .and('contain', 'Chrome');
+            cy.get('.browser-detection a[href*="microsoft.com"]')
+                .should('be.visible')
+                .and('contain', 'Edge');
         });
     });
 

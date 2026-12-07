@@ -83,8 +83,44 @@ Cypress.Commands.add("resetAssortment", (user) => {
 // Opens a category in the filter panel and checks one of its subcategories.
 // Does NOT click "Apply", so you can select several filters first.
 Cypress.Commands.add("selectCategoryFilter", (category, subCategory) => {
-    cy.get(`#filter-category-${category.code}-toggle`).click();
-    cy.get(`#filter-item-category-${subCategory.code}`).check();
+    const group = `#filter-category-${category.code}`;
+
+    // Groups that do not fit in the panel get filter-group--overflow and are
+    // hidden (display: none) until "show more" is clicked. How many fit depends
+    // on the screen height, so only click "show more" when the group is hidden.
+    cy.get(group).then(($group) => {
+        if (!$group.is(":visible")) {
+            cy.get("#filter-group-category-show-more").click();
+        }
+    });
+    cy.get(group).should("be.visible");
+
+    // A group with an active filter is already open on page load: clicking the
+    // toggle would then CLOSE it, so only click when it is still closed.
+    cy.get(group).then(($group) => {
+        if (!$group.hasClass("filter-group--open")) {
+            cy.get(`${group}-toggle`).click();
+        }
+    });
+    cy.get(group).should("have.class", "filter-group--open");
+
+    // Same for subcategories: categories with many of them show only the
+    // first few, the rest sit behind the group's own "show all" button.
+    cy.get(`#filter-item-category-${subCategory.code}`)
+        .parent("label")
+        .then(($label) => {
+            // Check the class, not visibility: the group is still animating open
+            if ($label.hasClass("filter-option--overflow")) {
+                cy.get(`${group}-show-more`).click();
+            }
+        });
+
+    // The real checkbox is invisible and has pointer-events: none (a styled box
+    // is drawn next to it), so click the visible box like a user would.
+    cy.get(`#filter-item-category-${subCategory.code}`)
+        .siblings(".filter-item__box")
+        .click();
+    cy.get(`#filter-item-category-${subCategory.code}`).should("be.checked");
 });
 
 // Clicks a product (fixture object) and checks that the detail page opens
