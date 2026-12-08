@@ -39,17 +39,6 @@ const checkShowMoreToggle = (button, items) => {
     });
 };
 
-// Opens a filter group, but only when it is still closed
-// (clicking the toggle of an open group would close it).
-const openFilterGroup = (group) => {
-    cy.get(group).then(($group) => {
-        if (!$group.hasClass('filter-group--open')) {
-            cy.get(`${group}-toggle`).click();
-        }
-    });
-    cy.get(group).should('have.class', 'filter-group--open');
-};
-
 describe('Show more / show less buttons in the filter panel', () => {
     beforeEach(() => {
         cy.resetAssortment();
@@ -68,7 +57,7 @@ describe('Show more / show less buttons in the filter panel', () => {
     })
 
     it('Expands and collapses the allergens', () => {
-        openFilterGroup(allergenGroup);
+        cy.openFilterGroup(allergenGroup);
         checkShowMoreToggle(
             `${allergenGroup} .filter-show-more`,
             // Not [id^="filter-choice-"]: the hidden include/exclude inputs
@@ -85,7 +74,7 @@ describe('Show more / show less buttons in the filter panel', () => {
                 cy.get('#filter-group-category-show-more').click();
             }
         });
-        openFilterGroup(boerenGroup);
+        cy.openFilterGroup(boerenGroup);
 
         // The real checkboxes are always invisible, so use the styled boxes next to them
         checkShowMoreToggle(

@@ -2,5 +2,9 @@
   "cowsMilk": {
     "code": "KO",
     "name": "Koemelk"
+  },
+  "milk": {
+    "code": "MK",
+    "name": "Melk"
   }
 }

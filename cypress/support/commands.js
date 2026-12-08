@@ -85,6 +85,23 @@ Cypress.Commands.add("resetAssortment", (user) => {
     cy.setGrouped(false);
 });
 
+// Opens (folds out) a group in the filter panel, e.g. "#filter-type-allergen".
+// A group with an active filter is already open on page load: clicking the
+// toggle would then CLOSE it, so only click when it is still closed.
+Cypress.Commands.add("openFilterGroup", (group) => {
+    cy.get(group).then(($group) => {
+        if (!$group.hasClass("filter-group--open")) {
+            cy.get(`${group}-toggle`).click();
+        }
+    });
+    cy.get(group).should("have.class", "filter-group--open");
+});
+
+// Opens the "Allergenen" group in the filter panel
+Cypress.Commands.add("openAllergenGroup", () => {
+    cy.openFilterGroup("#filter-type-allergen");
+});
+
 // Opens (folds out) a category group in the filter panel, without selecting anything
 Cypress.Commands.add("openCategoryGroup", (category) => {
     const group = `#filter-category-${category.code}`;
@@ -99,14 +116,7 @@ Cypress.Commands.add("openCategoryGroup", (category) => {
     });
     cy.get(group).should("be.visible");
 
-    // A group with an active filter is already open on page load: clicking the
-    // toggle would then CLOSE it, so only click when it is still closed.
-    cy.get(group).then(($group) => {
-        if (!$group.hasClass("filter-group--open")) {
-            cy.get(`${group}-toggle`).click();
-        }
-    });
-    cy.get(group).should("have.class", "filter-group--open");
+    cy.openFilterGroup(group);
 });
 
 // Opens a category in the filter panel and checks one of its subcategories.
@@ -138,16 +148,7 @@ Cypress.Commands.add("selectCategoryFilter", (category, subCategory) => {
 // or exclude (⦸ without) button of one allergen.
 // direction: 'include' or 'exclude'. Does NOT click "Apply".
 Cypress.Commands.add("selectAllergenFilter", (allergen, direction) => {
-    const group = "#filter-type-allergen";
-
-    // Same as the categories: a group with an active filter is already open on
-    // page load, so only click the toggle when it is still closed.
-    cy.get(group).then(($group) => {
-        if (!$group.hasClass("filter-group--open")) {
-            cy.get(`${group}-toggle`).click();
-        }
-    });
-    cy.get(group).should("have.class", "filter-group--open");
+    cy.openAllergenGroup();
 
     cy.get(`#filter-choice-${allergen.code}`)
         .find(`.filter-choice__button--${direction}`)
