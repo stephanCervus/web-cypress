@@ -354,6 +354,29 @@ Cypress.Commands.add("setShowFolder", (on) => {
     cy.setTenantSetting("#show_folder-input", on);
 });
 
+// Uploads a PDF from cypress/fixtures as the tenant's folder.
+// fileName = e.g. "folder-a.pdf"
+Cypress.Commands.add("uploadFolder", (fileName) => {
+    cy.adminLogin();
+
+    // selectFile can not read a file from disk inside cy.origin(), so read it
+    // out here as a base64 string (plain text, safe to pass in via args)...
+    cy.fixture(fileName, "base64").then((base64) => {
+        cy.origin(tenant.adminUrl, { args: { id: tenant.id, fileName, base64 } }, ({ id, fileName, base64 }) => {
+            cy.visit(`/admin/tenants/${id}/edit`);
+
+            // ...and turn it back into bytes in here. selectFile puts the file
+            // straight into the <input type="file">, no Windows file dialog involved
+            cy.get("#folder-input").selectFile({
+                contents: Cypress.Buffer.from(base64, "base64"),
+                fileName,
+                mimeType: "application/pdf",
+            });
+            cy.get("#folder-upload-button").click();
+        });
+    });
+});
+
 // ---------- Order status ----------
 Cypress.Commands.add("visitOrderStatus", (user) => {
     cy.login(user);
