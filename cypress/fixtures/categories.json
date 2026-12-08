@@ -4,7 +4,8 @@
     "code": "10",
     "subCategories": {
       "boerenkaas": {
-        "name": "Boerenkaas"
+        "name": "Boerenkaas",
+        "code": "1001"
       }
     }
   },

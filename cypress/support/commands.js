@@ -85,9 +85,8 @@ Cypress.Commands.add("resetAssortment", (user) => {
     cy.setGrouped(false);
 });
 
-// Opens a category in the filter panel and checks one of its subcategories.
-// Does NOT click "Apply", so you can select several filters first.
-Cypress.Commands.add("selectCategoryFilter", (category, subCategory) => {
+// Opens (folds out) a category group in the filter panel, without selecting anything
+Cypress.Commands.add("openCategoryGroup", (category) => {
     const group = `#filter-category-${category.code}`;
 
     // Groups that do not fit in the panel get filter-group--overflow and are
@@ -108,6 +107,13 @@ Cypress.Commands.add("selectCategoryFilter", (category, subCategory) => {
         }
     });
     cy.get(group).should("have.class", "filter-group--open");
+});
+
+// Opens a category in the filter panel and checks one of its subcategories.
+// Does NOT click "Apply", so you can select several filters first.
+Cypress.Commands.add("selectCategoryFilter", (category, subCategory) => {
+    const group = `#filter-category-${category.code}`;
+    cy.openCategoryGroup(category);
 
     // Same for subcategories: categories with many of them show only the
     // first few, the rest sit behind the group's own "show all" button.
