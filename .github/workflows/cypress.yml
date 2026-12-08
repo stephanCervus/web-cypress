@@ -31,6 +31,14 @@ jobs:
           USER_TWO_CLIENT: ${{ secrets.CYPRESS_USER2_CLIENT_NUMBER }}
           USER_TWO_USERNAME: ${{ secrets.CYPRESS_USER2_USERNAME }}
           USER_TWO_PASSWORD: ${{ secrets.CYPRESS_USER2_PASSWORD }}
+          USER_THREE_CLIENT: ${{ secrets.CYPRESS_USER3_CLIENT_NUMBER }}
+          USER_THREE_USERNAME: ${{ secrets.CYPRESS_USER3_USERNAME }}
+          USER_THREE_PASSWORD: ${{ secrets.CYPRESS_USER3_PASSWORD }}
+          USER_FOUR_CLIENT: ${{ secrets.CYPRESS_USER4_CLIENT_NUMBER }}
+          USER_FOUR_USERNAME: ${{ secrets.CYPRESS_USER4_USERNAME }}
+          USER_FOUR_PASSWORD: ${{ secrets.CYPRESS_USER4_PASSWORD }}
+          ADMIN_EMAIL: ${{ secrets.CYPRESS_ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.CYPRESS_ADMIN_PASSWORD }}
         run: |
           jq -n '{
             userOne: {
@@ -42,6 +50,20 @@ jobs:
               client: env.USER_TWO_CLIENT,
               username: env.USER_TWO_USERNAME,
               password: env.USER_TWO_PASSWORD
+            },
+            userThree: {
+              client: env.USER_THREE_CLIENT,
+              username: env.USER_THREE_USERNAME,
+              password: env.USER_THREE_PASSWORD
+            },
+            userFour: {
+              client: env.USER_FOUR_CLIENT,
+              username: env.USER_FOUR_USERNAME,
+              password: env.USER_FOUR_PASSWORD
+            },
+            admin: {
+              email: env.ADMIN_EMAIL,
+              password: env.ADMIN_PASSWORD
             }
           }' > cypress.env.json
 
