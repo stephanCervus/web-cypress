@@ -2,5 +2,6 @@
   "id": 4,
   "name": "nton",
   "navbarColor": "rgb(11, 74, 78)",
-  "adminUrl": "http://localhost"
+  "adminUrl": "http://localhost",
+  "mailpitUrl": "http://localhost:8025"
 }

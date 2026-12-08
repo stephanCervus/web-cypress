@@ -377,8 +377,63 @@ Cypress.Commands.add("uploadFolder", (fileName) => {
     });
 });
 
+// Sets the "CC e-mail" for orders on the tenant edit page and saves it.
+// An empty string "" empties the field.
+Cypress.Commands.add("setOrderCcEmail", (email) => {
+    cy.adminLogin();
+
+    cy.origin(tenant.adminUrl, { args: { id: tenant.id, email } }, ({ id, email }) => {
+        cy.visit(`/admin/tenants/${id}/edit`);
+
+        cy.get("#order_cc_email-input").clear();
+        if (email) {
+            cy.get("#order_cc_email-input").type(email, { delay: 0 });
+        }
+        cy.get("#order-settings-save").click();
+
+        // Reload and check that the server really saved it
+        cy.visit(`/admin/tenants/${id}/edit`);
+        cy.get("#order_cc_email-input").should("have.value", email);
+    });
+});
+
 // ---------- Order status ----------
 Cypress.Commands.add("visitOrderStatus", (user) => {
     cy.login(user);
     cy.visit("/order/status");
+});
+
+// ---------- Mail (Mailpit) ----------
+
+// Laravel sends all mail to Mailpit, which catches it instead of delivering it.
+// We read Mailpit through its HTTP API. cy.request is not bound to an origin,
+// so no cy.origin() is needed here.
+
+// Waits until Mailpit has a mail for this address and yields the full message
+// (Subject, From, To, Cc, Text, HTML, ...).
+// cy.request does NOT retry like cy.get does, and Laravel may send the mail
+// via the queue (a bit later). So we ask again ourselves, every second.
+Cypress.Commands.add("waitForMail", (address, { tries = 15 } = {}) => {
+    const search = (triesLeft) => {
+        cy.request({
+            url: `${tenant.mailpitUrl}/api/v1/search`,
+            // addressed: searches To, Cc AND Bcc, so it works whether the app
+            // sends the address as a CC or as a separate mail
+            qs: { query: `addressed:"${address}"` },
+            log: false,
+        }).then(({ body }) => {
+            if (body.messages.length) {
+                // The search result is only a summary: fetch the whole message
+                cy.request(`${tenant.mailpitUrl}/api/v1/message/${body.messages[0].ID}`)
+                    .its("body");
+                return;
+            }
+            if (triesLeft <= 1) {
+                throw new Error(`No mail for ${address} in Mailpit (is the queue worker running?)`);
+            }
+            cy.wait(1000, { log: false });
+            search(triesLeft - 1);
+        });
+    };
+    search(tries);
 });
