@@ -179,9 +179,10 @@ Cypress.Commands.add("openAccordion", (name) => {
     cy.get(`#${name}-accordion`).should("have.attr", "open");
 });
 
-// Places an order with exactly this one product
-Cypress.Commands.add("placeOrderWith", (product) => {
-    cy.clearOrderLines();
+// Places an order with exactly this one product.
+// user is optional (default: userOne), e.g. cy.placeOrderWith(product, "userThree")
+Cypress.Commands.add("placeOrderWith", (product, user) => {
+    cy.clearOrderLines(user);
     cy.addSpecialOffer(product);
     cy.placeOrder();
 });
@@ -205,9 +206,10 @@ const deleteOrderLines = () => {
     });
 };
 
-// Log in, go to /order and clear all order lines
-Cypress.Commands.add("clearOrderLines", () => {
-    cy.login();
+// Log in, go to /order and clear all order lines.
+// user is optional: without it cy.login() uses its default (userOne)
+Cypress.Commands.add("clearOrderLines", (user) => {
+    cy.login(user);
     // Register once; every cy.wait("@deleteLine") waits for the NEXT delete
     cy.intercept("DELETE", "/order/lines/*").as("deleteLine");
     cy.visit("/order");
@@ -420,13 +422,21 @@ Cypress.Commands.add("visitOrderStatus", (user) => {
 // (Subject, From, To, Cc, Text, HTML, ...).
 // cy.request does NOT retry like cy.get does, and Laravel may send the mail
 // via the queue (a bit later). So we ask again ourselves, every second.
-Cypress.Commands.add("waitForMail", (address, { tries = 15 } = {}) => {
+// containing: optional text the mail must contain (subject or body), e.g. the
+// order number. Use it for a FIXED address that already has old mails in
+// Mailpit: otherwise an old mail would be found straight away.
+Cypress.Commands.add("waitForMail", (address, { tries = 15, containing } = {}) => {
+    // addressed: searches To, Cc AND Bcc, so it works whether the app
+    // sends the address as a CC or as a separate mail
+    let query = `addressed:"${address}"`;
+    if (containing) {
+        query += ` "${containing}"`;
+    }
+
     const search = (triesLeft) => {
         cy.request({
             url: `${tenant.mailpitUrl}/api/v1/search`,
-            // addressed: searches To, Cc AND Bcc, so it works whether the app
-            // sends the address as a CC or as a separate mail
-            qs: { query: `addressed:"${address}"` },
+            qs: { query },
             log: false,
         }).then(({ body }) => {
             if (body.messages.length) {
@@ -436,7 +446,7 @@ Cypress.Commands.add("waitForMail", (address, { tries = 15 } = {}) => {
                 return;
             }
             if (triesLeft <= 1) {
-                throw new Error(`No mail for ${address} in Mailpit (is the queue worker running?)`);
+                throw new Error(`No mail for ${address}${containing ? ` containing "${containing}"` : ""} in Mailpit (is the queue worker running?)`);
             }
             cy.wait(1000, { log: false });
             search(triesLeft - 1);
