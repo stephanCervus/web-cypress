@@ -368,6 +368,13 @@ Cypress.Commands.add("setShowFolder", (on) => {
 Cypress.Commands.add("uploadFolder", (fileName) => {
     cy.adminLogin();
 
+    // Catch the upload request, so we can wait until the server has saved the
+    // file. Without this the next command (often cy.login, which empties the
+    // page) could start before the upload is done and cancel it.
+    // Registered OUT here: an intercept works for every origin, and the
+    // cy.wait below also runs out here.
+    cy.intercept("POST", `${tenant.adminUrl}/admin/**`).as("uploadFolder");
+
     // selectFile can not read a file from disk inside cy.origin(), so read it
     // out here as a base64 string (plain text, safe to pass in via args)...
     cy.fixture(fileName, "base64").then((base64) => {
@@ -384,6 +391,11 @@ Cypress.Commands.add("uploadFolder", (fileName) => {
             cy.get("#folder-upload-button").click();
         });
     });
+
+    // Laravel answers a form POST with a redirect (302). A 4xx/5xx means the
+    // upload failed: then stop here with a clear message instead of later on
+    // a wrong file size.
+    cy.wait("@uploadFolder").its("response.statusCode").should("be.oneOf", [200, 302]);
 });
 
 // Sets the "CC e-mail" for orders on the tenant edit page and saves it.
