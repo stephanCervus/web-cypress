@@ -5,5 +5,9 @@
   "introParagraphs": [
     ["Welkom bij de webshop van nton!", "Bestel snel en eenvoudig online"],
     ["Vragen over uw bestelling?", "Neem contact op met onze verkoopafdeling"]
+  ],
+  "defaultIntroParagraphs": [
+    ["Heeft u al een account?", "Log dan eenvoudig in"],
+    ["Nog geen account?", "Neem contact op met onze verkoopafdeling."]
   ]
 }
