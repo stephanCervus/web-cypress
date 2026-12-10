@@ -252,8 +252,12 @@ Cypress.Commands.add("addProductFromAssortment", (product) => {
 // Usage: cy.placeOrder().then((orderNr) => { ... })
 // The number is read from the badge "Webordernummer 1234" BEFORE placing,
 // because that badge belongs to the order that is still open.
-Cypress.Commands.add("placeOrder", () => {
+// remarks is optional: the text for the "Uw opmerkingen" field
+Cypress.Commands.add("placeOrder", ({ remarks } = {}) => {
     cy.visit("/order");
+    if (remarks) {
+        cy.get("#remarks-input").clear().type(remarks);
+    }
     cy.get("#order-details-panel-badge")
         .invoke("text")
         // .should() right after .invoke() retries until a number is visible
