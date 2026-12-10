@@ -30,7 +30,7 @@ sizes.forEach(({ name, width, height }) => {
         beforeEach(() => {
             // Set up at DESKTOP size: visitProductPage clicks the assortment toggles,
             // and on mobile those are hidden in the closed filter panel
-            // (same trick as in 07_responsive/02_mobile_filter_panel)
+            // (same trick as in 07_responsive/02_filter_panel)
             cy.viewport(1440, 900);
             cy.visitProductPage(product);
 
