@@ -1,7 +1,3 @@
-import categories from '../../fixtures/categories.json';
-
-const boeren = categories.boeren;
-const boerenGroup = `#filter-category-${boeren.code}`;
 const allergenGroup = '#filter-type-allergen';
 
 // Checks one "show more / show less" button of the filter panel.
@@ -67,19 +63,26 @@ describe('Show more / show less buttons in the filter panel', () => {
     })
 
     it('Expands and collapses the subcategories of a category', () => {
-        // How many categories fit depends on the screen height, so the
-        // category may be hidden behind the categories "show more" button
-        cy.get(boerenGroup).then(($group) => {
-            if (!$group.is(':visible')) {
-                cy.get('#filter-group-category-show-more').click();
-            }
-        });
-        cy.openFilterGroup(boerenGroup);
+        // Only a category with MANY subcategories gets a "show all" button
+        // (Boeren had one, until it dropped to 4 subcategories). So don't pick a
+        // fixed category: take the first one that has the button, whatever the data is.
+        cy.get('[id^="filter-category-"][id$="-show-more"]').first().invoke('attr', 'id').then((buttonId) => {
+            const group = `#${buttonId.replace(/-show-more$/, '')}`;
 
-        // The real checkboxes are always invisible, so use the styled boxes next to them
-        checkShowMoreToggle(
-            `${boerenGroup}-show-more`,
-            `${boerenGroup} .filter-item__box`
-        );
+            // How many categories fit depends on the screen height, so the
+            // category may be hidden behind the categories "show more" button
+            cy.get(group).then(($group) => {
+                if (!$group.is(':visible')) {
+                    cy.get('#filter-group-category-show-more').click();
+                }
+            });
+            cy.openFilterGroup(group);
+
+            // The real checkboxes are always invisible, so use the styled boxes next to them
+            checkShowMoreToggle(
+                `#${buttonId}`,
+                `${group} .filter-item__box`
+            );
+        });
     })
 })
