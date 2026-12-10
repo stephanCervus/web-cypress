@@ -18,6 +18,12 @@ const menuShouldBeOpen = () => {
     cy.get('#navbar-items').should('be.visible');
 };
 
+// The "Folder" link is only in the menu when the admin setting "show_folder"
+// is ON. Set it here ourselves instead of trusting that 09_folder put it back.
+before(() => {
+    cy.setShowFolder(true);
+});
+
 sizes.forEach(({ name, ...viewport }) => {
     describe(`Navigation behind the hamburger menu (${name})`, viewport, () => {
         beforeEach(() => {

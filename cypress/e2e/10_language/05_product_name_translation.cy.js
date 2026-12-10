@@ -14,7 +14,8 @@ const cases = [
 
 describe("Product name translation", () => {
     // Turn the public assortment ON once, before all tests in this file.
-    // 02_disable_public_assortment runs earlier and leaves it OFF.
+    // Don't trust that 02_disable_public_assortment put it back: if that run
+    // was stopped halfway, the setting is still OFF.
     before(() => {
         cy.setPublicAssortment(true);
     });
