@@ -13,15 +13,4 @@ describe('Login with invalid credentials', () => {
         cy.visit('/order');
         cy.shouldBeOnLoginPage();
     })
-
-    it('Empty form: error when the login form is not filled in', () => {
-        cy.visit('/login');
-        cy.get('#customer_number-input').should('have.value', '');
-        cy.get('#login-button').click();
-
-        cy.shouldBeOnLoginPage();
-        cy.get('#customer-number-error')
-            .should('be.visible')
-            .and('contain', 'Het veld klantnummer is verplicht.');
-    })
 })

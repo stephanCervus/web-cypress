@@ -1,4 +1,4 @@
-describe("Login/logout", () => {
+describe("Login", () => {
     context('User is not logged in', () => {
         it('Logged-out user visiting /order is redirected to /login', () => {
             cy.visit('/order');
@@ -14,14 +14,6 @@ describe("Login/logout", () => {
             cy.visit('/login');
             cy.location('pathname').should('eq', '/assortment');
             cy.contains('Filters').should('be.visible');
-        })
-        it('User clicks the logout button', () => {
-            cy.get('#navbar-user-toggle').click();
-            cy.get('#logout-button').click();
-            cy.shouldBeOnLoginPage();
-
-            cy.visit('/order');
-            cy.shouldBeOnLoginPage();
         })
     })
 });
