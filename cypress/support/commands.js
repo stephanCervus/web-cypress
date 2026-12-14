@@ -259,8 +259,9 @@ Cypress.Commands.add("addSpecialOffer", (product) => {
 // Searches on the article number first, so it also works when the product
 // is not on the first page of the assortment. The article number is unique,
 // a name can match several products.
-Cypress.Commands.add("addProductFromAssortment", (product) => {
-    cy.resetAssortment();
+// user is optional (default: userOne), e.g. cy.addProductFromAssortment(product, "userThree")
+Cypress.Commands.add("addProductFromAssortment", (product, user) => {
+    cy.resetAssortment(user);
     cy.setCompleteAssortment(true);
 
     // Open the search results directly instead of typing + {enter}.
