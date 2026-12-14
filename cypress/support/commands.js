@@ -206,7 +206,35 @@ const deleteOrderLines = () => {
     });
 };
 
+// The "Afleverdatum" field on /order. It has no id yet, so we use its classes.
+// TODO: ask the developers for an id (e.g. #delivery-date-input) and use that.
+const deliveryDateInput = "input.form-group__field[readonly]";
+
+// The app shows a placeholder ("Geen datums beschikbaar") only when there are
+// NO delivery dates; with dates the placeholder is empty. We check for an empty
+// placeholder instead of the Dutch text, so it also works for English users.
+const hasDeliveryDates = ($input) => !$input.first().attr("placeholder");
+
+// Makes sure the customer can choose a delivery date. Without one the app
+// refuses the order. When no dates are left, fetch new ones via the admin.
+// Expects to be logged in as `user` and to be on /order.
+Cypress.Commands.add("ensureDeliveryDates", (user) => {
+    cy.get(deliveryDateInput).then(($input) => {
+        if (hasDeliveryDates($input)) return;
+
+        cy.syncDeliveryDates();
+        // syncDeliveryDates switches to the admin session, so log back in
+        cy.login(user);
+        cy.visit("/order");
+        cy.get(deliveryDateInput).should(($input) => {
+            expect(hasDeliveryDates($input), "delivery dates available after syncing").to.be.true;
+        });
+    });
+});
+
 // Log in, go to /order and clear all order lines.
+// Also makes sure there are delivery dates, because every spec that places an
+// order starts here (directly or via placeOrderWith).
 // user is optional: without it cy.login() uses its default (userOne)
 Cypress.Commands.add("clearOrderLines", (user) => {
     cy.login(user);
@@ -214,6 +242,7 @@ Cypress.Commands.add("clearOrderLines", (user) => {
     cy.intercept("DELETE", "/order/lines/*").as("deleteLine");
     cy.visit("/order");
     cy.get("#order-lines-panel").should("be.visible");
+    cy.ensureDeliveryDates(user);
 
     deleteOrderLines();
     cy.get("[data-order-line]").should("not.exist");
@@ -268,7 +297,18 @@ Cypress.Commands.add("placeOrder", ({ remarks } = {}) => {
             cy.intercept("POST", "/order/place").as("placeOrder");
             cy.get("#place-order-button").click();
             cy.wait("@placeOrder").its("response.statusCode").should("eq", 302);
-            cy.location("pathname").should("eq", "/order");
+
+            // A 302 alone proves nothing: Laravel ALSO redirects (302) back to
+            // /order when it refuses the order, e.g. without a delivery date.
+            // So wait for either the success message or the error, and stop
+            // with a clear message when it is the error.
+            cy.get("#order-confirmation, #delivery-date-error")
+                .should("be.visible")
+                .then(($el) => {
+                    if ($el.is("#delivery-date-error")) {
+                        throw new Error(`Order ${orderNr} was NOT placed: no delivery date chosen ("${$el.text().trim()}").`);
+                    }
+                });
 
             // Last command in the .then() = what placeOrder yields
             cy.wrap(orderNr, { log: false });
@@ -400,6 +440,24 @@ Cypress.Commands.add("uploadFolder", (fileName) => {
     // upload failed: then stop here with a clear message instead of later on
     // a wrong file size.
     cy.wait("@uploadFolder").its("response.statusCode").should("be.oneOf", [200, 302]);
+});
+
+// Clicks "Leverdata synchroniseren" on the tenant edit page, so the
+// customers get new delivery dates.
+Cypress.Commands.add("syncDeliveryDates", () => {
+    cy.adminLogin();
+
+    // Same reason as uploadFolder: wait until the server has really synced
+    cy.intercept("POST", `${tenant.adminUrl}/admin/**`).as("syncDeliveryDates");
+
+    cy.origin(tenant.adminUrl, { args: { id: tenant.id } }, ({ id }) => {
+        cy.visit(`/admin/tenants/${id}/edit`);
+        // The button has no id. Class AND text together: the class alone would
+        // also match any other admin action button that gets added later.
+        cy.contains(".admin-action-button", "Leverdata synchroniseren").click();
+    });
+
+    cy.wait("@syncDeliveryDates").its("response.statusCode").should("be.oneOf", [200, 302]);
 });
 
 // Sets the "CC e-mail" for orders on the tenant edit page and saves it.
