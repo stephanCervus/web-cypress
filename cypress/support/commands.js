@@ -359,17 +359,24 @@ Cypress.Commands.add("setTenantSetting", (input, on) => {
     cy.origin(tenant.adminUrl, { args: { id: tenant.id, input, on } }, ({ id, input, on }) => {
         cy.visit(`/admin/tenants/${id}/edit`);
 
-        // .check()/.uncheck() only click when needed, so no if/else necessary
-        if (on) {
-            cy.get(input).check();
-        } else {
-            cy.get(input).uncheck();
-        }
-        cy.get("#shop-settings-save").click();
+        cy.get(input).then(($input) => {
+            // Already in the desired state: saving and reloading would only cost time
+            if ($input.prop("checked") === on) {
+                cy.log(`${input} is already ${on ? "on" : "off"}, nothing to save`);
+                return;
+            }
 
-        // Reload and check that the server really saved it
-        cy.visit(`/admin/tenants/${id}/edit`);
-        cy.get(input).should(on ? "be.checked" : "not.be.checked");
+            if (on) {
+                cy.get(input).check();
+            } else {
+                cy.get(input).uncheck();
+            }
+            cy.get("#shop-settings-save").click();
+
+            // Reload and check that the server really saved it
+            cy.visit(`/admin/tenants/${id}/edit`);
+            cy.get(input).should(on ? "be.checked" : "not.be.checked");
+        });
     });
 });
 
@@ -381,19 +388,32 @@ Cypress.Commands.add("setTenantTexts", (fields) => {
     cy.origin(tenant.adminUrl, { args: { id: tenant.id, fields } }, ({ id, fields }) => {
         cy.visit(`/admin/tenants/${id}/edit`);
 
-        Object.entries(fields).forEach(([input, value]) => {
-            cy.get(input).clear();
-            // .type("") throws an error, so only type when there is something to type
-            if (value) {
-                cy.get(input).type(value, { delay: 0 });
-            }
-        });
-        cy.get("#tenant-settings-save").click();
+        // Wait until every field is on the page, then compare all of them at once
+        Object.keys(fields).forEach((input) => cy.get(input));
+        cy.get("body").then(($body) => {
+            const allSame = Object.entries(fields)
+                .every(([input, value]) => $body.find(input).val() === value);
 
-        // Reload and check that the server really saved every field
-        cy.visit(`/admin/tenants/${id}/edit`);
-        Object.entries(fields).forEach(([input, value]) => {
-            cy.get(input).should("have.value", value);
+            // Every field already has the desired text: nothing to save
+            if (allSame) {
+                cy.log("Tenant texts are already set, nothing to save");
+                return;
+            }
+
+            Object.entries(fields).forEach(([input, value]) => {
+                cy.get(input).clear();
+                // .type("") throws an error, so only type when there is something to type
+                if (value) {
+                    cy.get(input).type(value, { delay: 0 });
+                }
+            });
+            cy.get("#tenant-settings-save").click();
+
+            // Reload and check that the server really saved every field
+            cy.visit(`/admin/tenants/${id}/edit`);
+            Object.entries(fields).forEach(([input, value]) => {
+                cy.get(input).should("have.value", value);
+            });
         });
     });
 });
@@ -469,15 +489,23 @@ Cypress.Commands.add("setOrderCcEmail", (email) => {
     cy.origin(tenant.adminUrl, { args: { id: tenant.id, email } }, ({ id, email }) => {
         cy.visit(`/admin/tenants/${id}/edit`);
 
-        cy.get("#order_cc_email-input").clear();
-        if (email) {
-            cy.get("#order_cc_email-input").type(email, { delay: 0 });
-        }
-        cy.get("#order-settings-save").click();
+        cy.get("#order_cc_email-input").then(($input) => {
+            // Already the desired address (or already empty): nothing to save
+            if ($input.val() === email) {
+                cy.log("CC e-mail is already set, nothing to save");
+                return;
+            }
 
-        // Reload and check that the server really saved it
-        cy.visit(`/admin/tenants/${id}/edit`);
-        cy.get("#order_cc_email-input").should("have.value", email);
+            cy.get("#order_cc_email-input").clear();
+            if (email) {
+                cy.get("#order_cc_email-input").type(email, { delay: 0 });
+            }
+            cy.get("#order-settings-save").click();
+
+            // Reload and check that the server really saved it
+            cy.visit(`/admin/tenants/${id}/edit`);
+            cy.get("#order_cc_email-input").should("have.value", email);
+        });
     });
 });
 
