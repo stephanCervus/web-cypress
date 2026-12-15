@@ -1,0 +1,5 @@
+{
+  "desktop": { "viewportWidth": 1440, "viewportHeight": 900 },
+  "tablet": { "viewportWidth": 768, "viewportHeight": 1024 },
+  "mobile": { "viewportWidth": 375, "viewportHeight": 812 }
+}

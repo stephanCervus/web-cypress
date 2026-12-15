@@ -4,11 +4,11 @@
 // A typical mobile bug is a button that is covered by another element: then
 // Cypress refuses the click ("element is covered by another element").
 import products from "../../fixtures/products.json";
+import viewports from "../../fixtures/viewports.json";
 
 const product = products.productWithPromotion;
-const mobile = { viewportWidth: 375, viewportHeight: 812 };
 
-describe("Place an order on a phone", mobile, () => {
+describe("Place an order on a phone", viewports.mobile, () => {
     beforeEach(() => {
         // clearOrderLines only works on /order, so it works at phone size too
         cy.clearOrderLines();

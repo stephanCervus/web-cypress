@@ -1,4 +1,5 @@
 import products from '../../fixtures/products.json';
+import viewports from '../../fixtures/viewports.json';
 
 const product = products.productWithGallery;
 
@@ -20,22 +21,22 @@ const shouldShowSlide = (number) => {
 
 // The same tests on desktop and on a phone: on a narrow screen the arrows and
 // thumbnails could fall off the screen or end up under the photo.
-const sizes = [
-    { name: 'desktop', width: 1440, height: 900 },
-    { name: 'mobile', width: 375, height: 812 },
-];
+const sizes = ['desktop', 'mobile'];
+const { desktop } = viewports;
 
-sizes.forEach(({ name, width, height }) => {
+sizes.forEach((name) => {
+    const { viewportWidth, viewportHeight } = viewports[name];
+
     describe(`Image gallery on the product page (${name})`, () => {
         beforeEach(() => {
             // Set up at DESKTOP size: visitProductPage clicks the assortment toggles,
             // and on mobile those are hidden in the closed filter panel
             // (same trick as in 07_responsive/02_filter_panel)
-            cy.viewport(1440, 900);
+            cy.viewport(desktop.viewportWidth, desktop.viewportHeight);
             cy.visitProductPage(product);
 
             // Then switch to the size of this run and load the page again
-            cy.viewport(width, height);
+            cy.viewport(viewportWidth, viewportHeight);
             cy.reload();
 
             // The test needs at least 3 images, otherwise thumbnail 3 does not exist

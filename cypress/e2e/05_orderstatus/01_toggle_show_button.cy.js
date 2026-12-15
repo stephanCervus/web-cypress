@@ -1,15 +1,14 @@
+import viewports from '../../fixtures/viewports.json';
+
 // The same test on desktop and on a phone. On desktop the orders are a table,
 // on mobile every order is a card: it looks different, but the button should
 // behave the same.
-const sizes = [
-    { name: 'desktop', viewportWidth: 1440, viewportHeight: 900 },
-    { name: 'mobile', viewportWidth: 375, viewportHeight: 812 },
-];
+const sizes = ['desktop', 'mobile'];
 
-sizes.forEach(({ name, ...viewport }) => {
+sizes.forEach((name) => {
     // The viewport on describe() is set BEFORE beforeEach runs,
     // so the page already loads at this size
-    describe(`Show button opens and closes (${name})`, viewport, () => {
+    describe(`Show button opens and closes (${name})`, viewports[name], () => {
         beforeEach(() => {
             cy.visitOrderStatus()
         })

@@ -1,12 +1,11 @@
+import viewports from '../../fixtures/viewports.json';
+
 // On a small screen the navbar links are hidden behind a hamburger button.
 // That is the case below 800px (see 03_breakpoint), so on a phone AND on a
 // tablet in portrait mode. The same tests run for both sizes.
 // The options object on describe() sets the viewport for every test in it,
 // BEFORE beforeEach runs, so cy.visit() already loads the page at that size.
-const sizes = [
-    { name: 'mobile', viewportWidth: 375, viewportHeight: 812 },  // 'iphone-x'
-    { name: 'tablet', viewportWidth: 768, viewportHeight: 1024 }, // 'ipad-2'
-];
+const sizes = ['mobile', 'tablet'];
 
 const menuShouldBeClosed = () => {
     cy.get('#navbar-toggle').should('have.attr', 'aria-expanded', 'false');
@@ -24,8 +23,8 @@ before(() => {
     cy.setShowFolder(true);
 });
 
-sizes.forEach(({ name, ...viewport }) => {
-    describe(`Navigation behind the hamburger menu (${name})`, viewport, () => {
+sizes.forEach((name) => {
+    describe(`Navigation behind the hamburger menu (${name})`, viewports[name], () => {
         beforeEach(() => {
             cy.login();
             cy.visit('/assortment');
@@ -80,7 +79,7 @@ sizes.forEach(({ name, ...viewport }) => {
 
 // Outside the forEach: this one only needs to run once.
 // It checks that the hamburger really is a mobile/tablet-only thing.
-describe('Navigation on desktop', { viewportWidth: 1440, viewportHeight: 900 }, () => {
+describe('Navigation on desktop', viewports.desktop, () => {
     it('Shows the links without hamburger', () => {
         cy.login();
         cy.visit('/assortment');

@@ -1,9 +1,10 @@
+import viewports from "../../fixtures/viewports.json";
+
 // Logging out on a phone. On desktop the logout button sits under the user
 // menu ("Thijs ▾"); on mobile it is at the bottom of the hamburger menu.
 // That is a different button in a different place, so it gets its own test.
-const mobile = { viewportWidth: 375, viewportHeight: 812 };
 
-describe("Logout on a phone", mobile, () => {
+describe("Logout on a phone", viewports.mobile, () => {
     beforeEach(() => {
         cy.login();
         cy.visit("/assortment");

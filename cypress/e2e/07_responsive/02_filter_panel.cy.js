@@ -1,5 +1,6 @@
 import products from '../../fixtures/products.json';
 import categories from '../../fixtures/categories.json';
+import viewports from '../../fixtures/viewports.json';
 
 const { boerenKomijn } = categories;
 
@@ -9,10 +10,8 @@ const { boerenKomijn } = categories;
 // behaves the same, so the same tests run for both sizes.
 // The toggles (complete assortment, grouped) and the search box are INSIDE
 // the panel at these sizes.
-const sizes = [
-    { name: 'mobile', width: 375, height: 812 },  // 'iphone-x'
-    { name: 'tablet', width: 768, height: 1024 }, // 'ipad-2'
-];
+const sizes = ['mobile', 'tablet'];
+const { desktop } = viewports;
 
 const panelShouldBeClosed = () => {
     cy.get('#filter-toggle-mobile').should('have.attr', 'aria-expanded', 'false');
@@ -25,18 +24,20 @@ const openPanel = () => {
     cy.get('#filter-panel').should('be.visible');
 };
 
-sizes.forEach(({ name, width, height }) => {
+sizes.forEach((name) => {
+    const { viewportWidth, viewportHeight } = viewports[name];
+
     describe(`Filter panel behind the Filters button (${name})`, () => {
         beforeEach(() => {
             // Set up the starting point at DESKTOP size first: resetAssortment clicks
             // the toggles, and on mobile/tablet those are hidden in the closed panel.
-            cy.viewport(1440, 900);
+            cy.viewport(desktop.viewportWidth, desktop.viewportHeight);
             cy.resetAssortment();
             cy.setCompleteAssortment(true);
 
             // Then switch to the size of this run and load the page again,
             // so it starts in its mobile/tablet state.
-            cy.viewport(width, height);
+            cy.viewport(viewportWidth, viewportHeight);
             cy.visit('/assortment');
         });
 
@@ -93,9 +94,8 @@ sizes.forEach(({ name, width, height }) => {
 });
 
 // Outside the forEach: this one only needs to run once.
-describe('Filter panel on desktop', () => {
+describe('Filter panel on desktop', desktop, () => {
     it('Hides the Filters button and shows the panel', () => {
-        cy.viewport(1440, 900);
         cy.resetAssortment();
 
         cy.get('#filter-toggle-mobile').should('not.be.visible');
