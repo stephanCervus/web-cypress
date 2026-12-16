@@ -4,12 +4,13 @@
 // Only the EN user: that is the one that proves the mail is translated.
 // (NL is the default, so a NL mail proves nothing about translating.)
 import products from "../../fixtures/products.json";
+import users from "../../fixtures/users.json";
 
 // Same product as 05_place_order: it is in the special offers block
 const product = products.productWithPromotion;
 
 const user = "userThree"; // language_code "en"
-const userEmail = "testgebruiker3@example.test";
+const userEmail = users.emails[user];
 
 describe("Order confirmation translation", () => {
     it("Sends the order confirmation in English", () => {

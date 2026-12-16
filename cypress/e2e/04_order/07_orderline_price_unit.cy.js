@@ -42,7 +42,7 @@ describe('Order line amount depends on price_unit', () => {
             .invoke('text').invoke('trim')
             .should('eq', '2');
 
-        orderLineTotal(perKg).should('eq', '€ 176,00');
+        orderLineTotal(perKg).should('eq', `€ ${perKg.expectedPriceAmountTwo}`);
     });
 
     it('Per piece: the amount is just the price', () => {

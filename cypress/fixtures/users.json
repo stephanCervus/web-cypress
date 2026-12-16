@@ -2,5 +2,10 @@
   "invalidUser": {
     "username":"geenGeldigeNaam",
     "password": "GeenEchtWachtwoordIsDit!"
+  },
+
+  "emails": {
+    "userOne": "testgebruiker1@example.test",
+    "userThree": "testgebruiker3@example.test"
   }
 }

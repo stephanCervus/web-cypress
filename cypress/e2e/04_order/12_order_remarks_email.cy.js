@@ -1,8 +1,9 @@
 // Checks that the text in "Uw opmerkingen" ends up in the order confirmation mail.
 import products from "../../fixtures/products.json";
+import users from "../../fixtures/users.json";
 
 const product = products.productWithPromotion;
-const customerEmail = "testgebruiker1@example.test"; // userOne
+const customerEmail = users.emails.userOne;
 
 describe("Order remarks in e-mail", () => {
     // A fixed text is fine: we only look in the mail of THIS order (its order number)

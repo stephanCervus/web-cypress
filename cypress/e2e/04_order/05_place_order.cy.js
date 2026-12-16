@@ -9,7 +9,7 @@ describe('Place order', () => {
     })
 
     it('Place an order and visit the order status page', () => {
-        // placeOrder checks the POST (302) and the redirect back to /order
+        // placeOrder checks the POST and waits for the confirmation message
         cy.placeOrder().then((orderNr) => {
             cy.visit('/order/status');
             cy.get(`#order-${orderNr}-toggle`).click();

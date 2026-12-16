@@ -26,12 +26,7 @@ describe("Product folder translation", () => {
             // The link itself (/media/<id>) does not contain the file name, so
             // only check that it really returns a PDF. Which PDF is proven by
             // the file name above.
-            cy.get("#pdf-download").invoke("attr", "href").then((url) => {
-                cy.request(url).then((response) => {
-                    expect(response.status).to.eq(200);
-                    expect(response.headers["content-type"]).to.include("application/pdf");
-                });
-            });
+            cy.get("#pdf-download").invoke("attr", "href").then((url) => cy.expectPdf(url));
         });
     });
 });

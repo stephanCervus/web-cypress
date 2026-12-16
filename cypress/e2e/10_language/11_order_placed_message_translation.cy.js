@@ -1,6 +1,6 @@
 // Checks that the message after placing an order is shown in the language
 // of the user. (That the message works at all is tested in
-// 04_order/10_order_placed_message.)
+// 04_order/11_order_placed_message.)
 import products from "../../fixtures/products.json";
 
 const product = products.productWithPromotion;

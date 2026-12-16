@@ -26,7 +26,7 @@ describe("Place an order on a phone", viewports.mobile, () => {
             .should("eq", "2");
 
         // 3. Place the order. placeOrder clicks "Bestelling plaatsen", checks the
-        //    POST (302) and the redirect back to /order
+        //    POST and waits for the confirmation message
         cy.placeOrder();
 
         // 4. The customer sees the confirmation, and the order lines are empty again

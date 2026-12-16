@@ -19,7 +19,8 @@
     "normalPrice": "7,50",
     "promotionPrice": "5,50",
     "weight": "16,00",
-    "expectedPrice": "88,00"
+    "expectedPrice": "88,00",
+    "expectedPriceAmountTwo": "176,00"
   },
   "productWithoutPrice": {
     "code": "10105",

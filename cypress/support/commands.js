@@ -162,6 +162,15 @@ Cypress.Commands.add("openProductPage", (product) => {
     cy.url().should("include", product.detailUrl);
 });
 
+// Checks that a URL really returns a PDF, without opening a new tab.
+// Usage: cy.get("#pdf-open").invoke("attr", "href").then((url) => cy.expectPdf(url))
+Cypress.Commands.add("expectPdf", (url) => {
+    cy.request(url).then((response) => {
+        expect(response.status).to.eq(200);
+        expect(response.headers["content-type"]).to.include("application/pdf");
+    });
+});
+
 // Log in, turn the complete assortment ON and open the product page directly.
 // The toggle is remembered server-side in the session, so products of web
 // type I (only in the complete assortment) are reachable afterwards and do not 404.

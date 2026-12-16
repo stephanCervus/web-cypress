@@ -1,13 +1,5 @@
 import products from '../../fixtures/products.json';
 
-// Checks that the link really returns a PDF, without opening a new tab
-const expectPdf = (url) => {
-    cy.request(url).then((response) => {
-        expect(response.status).to.eq(200);
-        expect(response.headers['content-type']).to.include('application/pdf');
-    });
-};
-
 describe('Checks the product folder (PDF) on the product page', () => {
     context('Product with a folder', () => {
         const product = products.productWithFolder;
@@ -27,7 +19,7 @@ describe('Checks the product folder (PDF) on the product page', () => {
                 .and('have.attr', 'href')
                 .and('include', product.pdfPath);
 
-            cy.get('#pdf-open').invoke('attr', 'href').then(expectPdf);
+            cy.get('#pdf-open').invoke('attr', 'href').then((url) => cy.expectPdf(url));
         });
         it('Download button downloads the PDF with its file name', () => {
             // The download attribute makes the browser save the file instead of
@@ -36,7 +28,7 @@ describe('Checks the product folder (PDF) on the product page', () => {
                 cy.get('#pdf-download').should('have.attr', 'download', fileName.trim());
             });
 
-            cy.get('#pdf-download').invoke('attr', 'href').then(expectPdf);
+            cy.get('#pdf-download').invoke('attr', 'href').then((url) => cy.expectPdf(url));
         });
     });
     context('Product without a folder', () => {

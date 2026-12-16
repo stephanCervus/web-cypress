@@ -8,7 +8,7 @@ describe("Order placed message", () => {
     beforeEach(() => {
         cy.clearOrderLines();
         cy.addSpecialOffer(product);
-        // placeOrder checks the POST (302) and the redirect back to /order
+        // placeOrder checks the POST and waits for the confirmation message
         cy.placeOrder();
     });
 

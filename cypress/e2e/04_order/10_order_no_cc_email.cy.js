@@ -6,9 +6,10 @@
 // the mails for this order were sent), and only then count the mails.
 import products from "../../fixtures/products.json";
 import tenant from "../../fixtures/tenant.json";
+import users from "../../fixtures/users.json";
 
 const product = products.productWithPromotion;
-const customerEmail = "testgebruiker1@example.test"; // userOne
+const customerEmail = users.emails.userOne;
 
 describe("Order without CC e-mail", () => {
     before(() => {
